@@ -1,0 +1,7 @@
+@media (max-width: 767.98px) {
+  .ss-card, .ss-dialog { padding: var(--ss-md); }
+  .ss-aurora::before { animation: none; }
+}
+@media (pointer: coarse) {
+  .ss-btn, .form-control { min-height: 48px; }
+}

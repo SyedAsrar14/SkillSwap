@@ -1,0 +1,22 @@
+body { margin: 0; background: var(--ss-background); color: var(--ss-text); }
+:focus-visible, .btn:focus-visible, .form-control:focus-visible {
+  outline: 3px solid var(--ss-primary);
+  outline-offset: 3px;
+}
+:where(button, a, input) { touch-action: manipulation; }
+:where(svg) { flex-shrink: 0; }
+.ss-row, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ss-sm); }
+.ss-row { justify-content: space-between; }
+.ss-row > h3 { margin-right: auto; }
+.actions { gap: .75rem; }
+.ss-aurora { position: relative; isolation: isolate; overflow: hidden; background: var(--ss-surface); }
+.ss-aurora::before {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 82% 80%, rgb(6 182 212 / 19%), transparent 36%),
+    radial-gradient(ellipse at 64% 20%, rgb(139 92 246 / 18%), transparent 44%),
+    radial-gradient(ellipse at 10% 90%, rgb(79 70 229 / 8%), transparent 42%);
+}

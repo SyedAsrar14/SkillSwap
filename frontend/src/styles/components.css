@@ -1,0 +1,104 @@
+.ss-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--ss-sm);
+  min-height: 44px;
+  min-width: 44px;
+  padding: .625rem 1.125rem;
+  font-size: .9rem;
+  font-weight: 600;
+  border-radius: var(--ss-control);
+  transition: transform var(--ss-press), color var(--ss-fast), background-color var(--ss-fast), box-shadow var(--ss-fast);
+}
+.ss-btn:disabled { box-shadow: none; }
+.ss-btn.btn-icon { padding: var(--ss-sm); color: var(--ss-text-secondary); }
+.ss-btn[aria-pressed="true"] svg { fill: var(--ss-primary); color: var(--ss-primary); }
+.ss-wave { position: absolute; pointer-events: none; aspect-ratio: 1; border-radius: 50%; background: currentColor; }
+.ss-card {
+  padding: var(--ss-lg);
+  gap: var(--ss-md);
+  box-shadow: var(--ss-shadow);
+  overflow-wrap: anywhere;
+  height: 100%;
+}
+.ss-card :is(h2,h3,p), .ss-row :is(h2,h3) { margin-block: 0; }
+.ss-card p, .ss-card small { color: var(--ss-text-secondary); }
+.ss-spot { isolation: isolate; transition: transform var(--ss-hover) var(--ss-ease), box-shadow var(--ss-hover), border-color var(--ss-hover); }
+.ss-spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(160px circle at var(--spot-x,50%) var(--spot-y,50%), rgb(79 70 229 / 11%), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--ss-hover);
+}
+.ss-chip, .ss-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ss-xs);
+  align-self: flex-start;
+  background: var(--ss-soft);
+  color: var(--ss-primary-hover);
+  padding: .3rem .75rem;
+  font-size: .8125rem;
+  font-weight: 600;
+  border: 0;
+  border-radius: var(--ss-pill);
+}
+button.ss-chip { min-height: 44px; }
+.ss-chip[aria-pressed=true] { background: var(--ss-primary); color: var(--ss-surface); }
+.ss-badge { background: color-mix(in srgb, var(--tone) 10%, white); }
+.tone-info { --tone: var(--ss-info); color: var(--ss-ink-info); }
+.tone-success { --tone: var(--ss-success); color: var(--ss-ink-success); }
+.tone-warning { --tone: var(--ss-warning); color: var(--ss-ink-warning); }
+.tone-error { --tone: var(--ss-error); color: var(--ss-ink-error); }
+.ss-avatar, .ss-check {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  background: var(--ss-soft);
+  color: var(--ss-primary-hover);
+  font-weight: 700;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.ss-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.ss-check { background: var(--ss-ink-success); color: var(--ss-surface); width: 32px; height: 32px; }
+.ss-field { display: grid; gap: var(--ss-sm); align-content: start; font-size: .9rem; font-weight: 600; }
+.ss-control { position: relative; }
+.ss-control > svg, .ss-control .btn-icon { position: absolute; top: 50%; right: 1px; translate: 0 -50%; }
+.ss-control > svg { left: .75rem; pointer-events: none; }
+.ss-control input[type=search] { padding-left: 2.5rem; }
+.ss-control:has(button) input { padding-right: 3rem; }
+.ss-field small { font-weight: 500; }
+.ss-field .ss-error { color: var(--ss-ink-error); }
+.ss-field .ss-success { color: var(--ss-ink-success); }
+.ss-control [aria-invalid=true] { border-color: var(--ss-error); }
+.ss-field:has(.ss-success) input { border-color: var(--ss-success); }
+.ss-progress, .ss-skeleton i { display: block; height: .625rem; background: var(--ss-surface-secondary); border-radius: var(--ss-pill); overflow: hidden; }
+.ss-progress span { display: block; height: 100%; background: var(--ss-primary); transform-origin: left; transition: transform var(--ss-progress) var(--ss-ease); }
+.ss-skeleton { display: grid; gap: var(--ss-sm); }
+.ss-skeleton i:last-child { width: 65%; }
+.ss-empty { display: grid; justify-items: center; align-content: center; height: 100%; gap: var(--ss-md); }
+.ss-toast, .ss-dialog {
+  position: fixed;
+  width: min(28rem, 100% - 2rem);
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-modal);
+  background: var(--ss-surface);
+  box-shadow: var(--ss-overlay);
+  color: var(--ss-text);
+  padding: var(--ss-lg);
+}
+.ss-dialog::backdrop { background: rgb(15 23 42 / 36%); }
+.ss-dialog p { margin: var(--ss-md) 0; }
+.ss-toast { bottom: var(--ss-md); right: var(--ss-md); z-index: var(--ss-toast-z); display: flex; align-items: center; gap: var(--ss-sm); padding: .75rem; }
+.ss-toast button { margin-left: auto; }

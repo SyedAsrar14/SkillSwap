@@ -1,0 +1,48 @@
+:root, [data-bs-theme="light"] {
+  --bs-primary: var(--ss-primary);
+  --bs-primary-rgb: 79,70,229;
+  --bs-body-font-family: var(--ss-body);
+  --bs-body-color: var(--ss-text);
+  --bs-body-bg: var(--ss-background);
+  --bs-secondary-color: var(--ss-text-secondary);
+  --bs-border-color: var(--ss-border);
+  --bs-link-color: var(--ss-primary);
+  --bs-link-hover-color: var(--ss-primary-hover);
+  --bs-border-radius: var(--ss-control);
+}
+.btn-primary {
+  --bs-btn-bg: var(--ss-primary);
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-bg: var(--ss-primary-hover);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-bg: var(--ss-primary-hover);
+  --bs-btn-active-border-color: transparent;
+  --bs-btn-disabled-bg: var(--ss-primary);
+  --bs-btn-disabled-border-color: transparent;
+  box-shadow: var(--ss-glow);
+}
+.btn-secondary, .btn-outline, .btn-ghost, .btn-icon {
+  --bs-btn-color: var(--ss-primary-hover);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--ss-primary-hover);
+  --bs-btn-hover-bg: var(--ss-soft);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--ss-primary);
+  --bs-btn-active-bg: var(--ss-soft);
+  --bs-btn-active-border-color: var(--ss-primary);
+  --bs-btn-disabled-color: var(--ss-text-secondary);
+  --bs-btn-disabled-bg: var(--ss-surface-secondary);
+}
+.btn-secondary {
+  --bs-btn-bg: var(--ss-surface);
+  --bs-btn-color: var(--ss-text);
+  --bs-btn-border-color: var(--ss-border);
+  box-shadow: var(--ss-shadow);
+}
+.btn-outline { --bs-btn-border-color: var(--ss-primary); --bs-btn-hover-border-color: var(--ss-primary-hover); }
+.card { --bs-card-bg: var(--ss-surface); --bs-card-border-color: var(--ss-border); --bs-card-border-radius: var(--ss-panel); }
+.form-control { background: var(--ss-surface); border-color: var(--ss-text-muted); min-height: 46px; }
+.form-control:focus { background: var(--ss-surface); border-color: var(--ss-primary); box-shadow: 0 0 0 4px var(--ss-soft); }
+.form-control:disabled { color: var(--ss-text-secondary); background: var(--ss-surface-secondary); }
+.alert-success { --bs-alert-bg: color-mix(in srgb, var(--ss-success) 8%, white); --bs-alert-color: var(--ss-ink-success); --bs-alert-border-color: transparent; }

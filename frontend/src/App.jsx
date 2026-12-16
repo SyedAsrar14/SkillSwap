@@ -1,4 +1,7 @@
 import { Route, Routes } from 'react-router'
+import { lazy, Suspense } from 'react'
+
+const DesignPreview = import.meta.env.DEV && lazy(() => import('./pages/DesignPreview.jsx'))
 
 function InitializationScreen() {
   return (
@@ -14,6 +17,13 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<InitializationScreen />} />
+      {import.meta.env.DEV && (
+        <Route path="/design-preview" element={
+          <Suspense fallback={<p role="status">Loading design preview…</p>}>
+            <DesignPreview />
+          </Suspense>
+        } />
+      )}
     </Routes>
   )
 }
