@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages — PeerLearn</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-pressed': '#3730A3',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'secondary': '#818CF8',
+        'surface-lavender': '#F5F3FF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-secondary': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'outline-hover': '#C7D2FE',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#1E40AF',
+        'video-canvas': '#0F172A',
+        'video-surface': '#1E293B',
+        'on-video': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-12': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '40px',
+        'section': '48px',
+        'sidebar-width': '248px',
+        'header-height': '68px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex w-sidebar-width shrink-0 bg-surface border-r border-outline-variant flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-12 px-gutter-sm py-gutter-xs">
+          <span class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3"></circle><circle cx="17" cy="17" r="3"></circle><path d="M10 7h4a3 3 0 0 1 3 3v4"></path><path d="M14 17h-4a3 3 0 0 1-3-3v-4"></path></svg>
+          </span>
+          <span class="font-headline text-title-md text-primary">PeerLearn</span>
+        </a>
+        <nav aria-label="Sidebar" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-12 font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Learning</span>
+            <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">home</span><span>Dashboard</span></a>
+            <a href="../discover/DiscoverStudents.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">explore</span><span>Discover</span></a>
+            <a href="../sessions/LearningSessions.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">calendar_month</span><span>Learning Sessions</span></a>
+            <a href="../credits/SkillCredits.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">toll</span><span>Skill Credits</span></a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-12 font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Communication</span>
+            <a href="../connections/Connections.html" class="flex items-center justify-between h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="flex items-center gap-gutter-12"><span class="material-symbols-outlined text-[18px]">group</span><span>Connections</span></span><span class="px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">2</span></a>
+            <a href="../messages/Messages.html" class="flex items-center justify-between h-10 px-gutter-12 rounded bg-primary-container text-on-primary-container font-label text-label-md"><span class="flex items-center gap-gutter-12"><span class="material-symbols-outlined text-[18px]">chat</span><span>Messages</span></span><span class="px-gutter-sm py-0.5 rounded-full bg-surface text-on-primary-container font-label text-label-sm tabular-nums">3</span></a>
+            <a href="../video-call/VideoCall.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">call</span><span>Calls</span></a>
+            <a href="../notifications/Notifications.html" class="flex items-center justify-between h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="flex items-center gap-gutter-12"><span class="material-symbols-outlined text-[18px]">notifications</span><span>Notifications</span></span><span class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">4</span></a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-12 font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Account</span>
+            <a href="../my-profile/MyProfile.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">person</span><span>My Profile</span></a>
+            <a href="../settings/Settings.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-outline-variant">
+        <a href="../my-profile/MyProfile.html" class="flex items-center gap-gutter-12 p-gutter-sm rounded hover:bg-surface-secondary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHjbL_UPhjS9W_VWXFzqCaoH_luL_9L8HPmp5xWgLq64Uy-fs9YB8Az6Wt0aPv0EGpM0mCz08Nt0zibWZ_pNbzml3yFIu1EpCMWnX493x_5mfR6cj6Lterkm9iALhseWeb-3jFzDNi2F5Supa0-U6dVGSbwZlIgMQBbK6FuNQstWedG1s3eIQfGgXldzGr6YzCLD5MlJTQrHNhukW3s57sM2Lx2j91xkfIBL9x80ubD4fTi28" alt="Alex Rivera" class="w-9 h-9 rounded-full object-cover border border-outline-variant">
+          <div class="min-w-0"><p class="font-label text-label-md text-on-surface truncate">Alex Rivera</p><p class="font-label text-label-sm text-on-surface-muted truncate">Online · UC Berkeley</p></div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- 2-Column Messaging Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-header-height bg-surface border-b border-outline-variant px-gutter-lg flex items-center justify-between">
+        <h1 class="font-headline text-headline-md text-on-surface">Messages</h1>
+        <a href="../credits/SkillCredits.html" class="inline-flex items-center gap-gutter-xs h-9 px-gutter-12 rounded-full bg-primary-container border border-outline-hover text-on-primary-container font-label text-label-md tabular-nums">
+          <span class="material-symbols-outlined text-[16px]">toll</span><span>24 Credits</span>
+        </a>
+      </header>
+
+      <div class="flex-1 grid grid-cols-1 md:grid-cols-12 min-h-0">
+        <!-- Conversation List (4 cols) -->
+        <section class="md:col-span-4 bg-surface border-r border-outline-variant flex flex-col">
+          <div class="p-gutter-md border-b border-outline-variant">
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-gutter-12 pointer-events-none">search</span>
+              <input type="search" placeholder="Search conversations..." class="w-full h-10 pl-gutter-2xl pr-gutter-12 rounded border border-outline-variant bg-background font-body text-body-md">
+            </div>
+          </div>
+          <div class="flex flex-col divide-y divide-outline-variant">
+            <button type="button" class="p-gutter-md bg-primary-container/60 flex items-start gap-gutter-12 text-left">
+              <div class="relative shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBx3h8XXwMZDJzUQulCFUu5vBAPZ4q6TSFWye-I9diQTJGKMQAH14PBOmEsOLr76ZtbuFWAUIVKn7JF5Z2EMMn1-xZv1dLHRqSjLQzRC1ABTDxJ7ZmboTdHawbDqSgwZgGjwhV7i_5yyjm95OS1DgKAyLalUtvmRRWhyj6Bc4vCSgaNEgPXSFtQkwZonIaxNMVeS0iqvVOdp79ZFZqZV2f_F97c5CuxJnlMB6QFG9g_XeZHOgM" alt="Sofia Morales" class="w-11 h-11 rounded-full object-cover">
+                <span class="w-2.5 h-2.5 rounded-full bg-success border-2 border-surface absolute bottom-0 right-0"></span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between"><span class="font-title text-title-md text-on-surface truncate">Sofia Morales</span><span class="font-label text-label-sm text-on-surface-variant">2m</span></div>
+                <p class="font-body text-body-md text-on-surface-variant truncate">Ready for our 4 PM Figma session!</p>
+              </div>
+            </button>
+            <button type="button" class="p-gutter-md hover:bg-background flex items-start gap-gutter-12 text-left">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzkacutHCrulaPGxTIfPQXmSolkp79ezU-_TnfJ6NTDle00M4RrabGzIkfLh_Z92TnnYXKguTIz4Qb8fl3uw-j9dOQxci__Jn4GC8nJt4GADiqTdrp8xZiOCtQaTxOshAYG7rm-P6bJB91iKc6f5yd51Gm7Le1V4gQKzGvSdUYCybuZEXCNkoy6CsVBsAEoV7qPevAC5Irhh0L_pA8hNUr18bBj7WNBTZmTLeXijYMxd21ul_ZBg" alt="Marcus Vance" class="w-11 h-11 rounded-full object-cover shrink-0">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between"><span class="font-title text-title-md text-on-surface truncate">Marcus Vance</span><span class="font-label text-label-sm text-on-surface-muted">1h</span></div>
+                <p class="font-body text-body-md text-on-surface-muted truncate">Shared the PyTorch notebook link.</p>
+              </div>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">2</span>
+            </button>
+            <button type="button" class="p-gutter-md hover:bg-background flex items-start gap-gutter-12 text-left">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAirIC2QlQaesO7pqUbKnJtsGxJ8NNELfhLcWwWHAxPWYSLmOCLBhwRu0KlkEqVCGpwOwdx7zVCUALdQv9Qo850OXY9B64iqZvaqAa4xPVGAd7ZQqlepAeJnrN-QXaVbdba71cPa5wfM7Ps-D18VPPeqM26_I6bcSQCeGvrjHR55CfOv_htGH2msngwd1wYjG77E8Hguop1nFkhTPg4H4e-6DqT1fpIFGF439KQy8TwhWVZvU" alt="Liam O&#39;Connor" class="w-11 h-11 rounded-full object-cover shrink-0">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between"><span class="font-title text-title-md text-on-surface truncate">Liam O&#39;Connor</span><span class="font-label text-label-sm text-on-surface-muted">Yesterday</span></div>
+                <p class="font-body text-body-md text-on-surface-muted truncate">Thanks for the React hooks notes!</p>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Active Conversation (8 cols) -->
+        <section class="md:col-span-8 bg-background flex flex-col justify-between">
+          <!-- Chat Header -->
+          <div class="bg-surface border-b border-outline-variant px-gutter-lg py-gutter-12 flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-12">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBx3h8XXwMZDJzUQulCFUu5vBAPZ4q6TSFWye-I9diQTJGKMQAH14PBOmEsOLr76ZtbuFWAUIVKn7JF5Z2EMMn1-xZv1dLHRqSjLQzRC1ABTDxJ7ZmboTdHawbDqSgwZgGjwhV7i_5yyjm95OS1DgKAyLalUtvmRRWhyj6Bc4vCSgaNEgPXSFtQkwZonIaxNMVeS0iqvVOdp79ZFZqZV2f_F97c5CuxJnlMB6QFG9g_XeZHOgM" alt="Sofia Morales" class="w-10 h-10 rounded-full object-cover">
+              <div>
+                <h2 class="font-title text-title-md text-on-surface">Sofia Morales</h2>
+                <p class="font-label text-label-sm text-on-success-container">Online · Exchanging Figma ↔ TypeScript</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <a href="../video-call/VideoCall.html" aria-label="Start Audio Call" class="w-10 h-10 rounded border border-outline-variant bg-surface flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-outline-hover">
+                <span class="material-symbols-outlined text-[20px]">call</span>
+              </a>
+              <a href="../video-call/VideoCall.html" aria-label="Start Video Call" class="w-10 h-10 rounded border border-outline-variant bg-surface flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-outline-hover">
+                <span class="material-symbols-outlined text-[20px]">videocam</span>
+              </a>
+              <a href="../sessions/LearningSessions.html" class="h-10 px-gutter-md rounded bg-primary-container text-on-primary-container font-label text-label-md inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px]">calendar_add_on</span>
+                <span>Schedule Session</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Message Thread -->
+          <div class="p-gutter-lg flex-1 flex flex-col gap-gutter-md overflow-y-auto">
+            <div class="text-center"><span class="px-gutter-12 py-gutter-xs rounded-full bg-surface border border-outline-variant font-label text-label-sm text-on-surface-muted">Today</span></div>
+
+            <div class="flex items-end gap-gutter-sm max-w-lg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBx3h8XXwMZDJzUQulCFUu5vBAPZ4q6TSFWye-I9diQTJGKMQAH14PBOmEsOLr76ZtbuFWAUIVKn7JF5Z2EMMn1-xZv1dLHRqSjLQzRC1ABTDxJ7ZmboTdHawbDqSgwZgGjwhV7i_5yyjm95OS1DgKAyLalUtvmRRWhyj6Bc4vCSgaNEgPXSFtQkwZonIaxNMVeS0iqvVOdp79ZFZqZV2f_F97c5CuxJnlMB6QFG9g_XeZHOgM" alt="Sofia" class="w-7 h-7 rounded-full object-cover">
+              <div class="bg-surface border border-outline-variant rounded-md p-gutter-12">
+                <p class="font-body text-body-md text-on-surface">Hey Alex! I put together a component library exercise for our Figma Auto-Layout session today at 4:00 PM.</p>
+                <span class="font-label text-label-sm text-on-surface-muted mt-1 block">3:42 PM</span>
+              </div>
+            </div>
+
+            <div class="flex items-end justify-end gap-gutter-sm self-end max-w-lg">
+              <div class="bg-primary text-on-primary rounded-md p-gutter-12">
+                <p class="font-body text-body-md">Awesome, thank you! I also pushed the TypeScript generics examples we can walk through right after.</p>
+                <div class="flex items-center justify-end gap-1 mt-1">
+                  <span class="font-label text-label-sm opacity-80">3:45 PM</span>
+                  <span class="material-symbols-outlined text-[14px]">done_all</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-end gap-gutter-sm max-w-lg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBx3h8XXwMZDJzUQulCFUu5vBAPZ4q6TSFWye-I9diQTJGKMQAH14PBOmEsOLr76ZtbuFWAUIVKn7JF5Z2EMMn1-xZv1dLHRqSjLQzRC1ABTDxJ7ZmboTdHawbDqSgwZgGjwhV7i_5yyjm95OS1DgKAyLalUtvmRRWhyj6Bc4vCSgaNEgPXSFtQkwZonIaxNMVeS0iqvVOdp79ZFZqZV2f_F97c5CuxJnlMB6QFG9g_XeZHOgM" alt="Sofia" class="w-7 h-7 rounded-full object-cover">
+              <div class="bg-surface border border-outline-variant rounded-md p-gutter-12">
+                <p class="font-body text-body-md text-on-surface">Ready for our 4 PM Figma session! Join the video room whenever you&#39;re set.</p>
+                <span class="font-label text-label-sm text-on-surface-muted mt-1 block">3:58 PM</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Composer -->
+          <div class="bg-surface border-t border-outline-variant p-gutter-md flex items-center gap-gutter-sm">
+            <button type="button" aria-label="Attach file" class="w-10 h-10 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-on-surface">
+              <span class="material-symbols-outlined text-[20px]">attach_file</span>
+            </button>
+            <input type="text" placeholder="Write a message to Sofia..." class="flex-1 h-11 px-gutter-12 rounded border border-outline-variant bg-background font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <button type="button" class="h-11 px-gutter-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg inline-flex items-center gap-gutter-xs">
+              <span>Send</span>
+              <span class="material-symbols-outlined text-[18px]">send</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

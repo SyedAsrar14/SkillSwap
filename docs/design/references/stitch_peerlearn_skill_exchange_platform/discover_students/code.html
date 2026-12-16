@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover Students — PeerLearn</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-pressed': '#3730A3',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'secondary': '#818CF8',
+        'surface-lavender': '#F5F3FF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-secondary': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'outline-hover': '#C7D2FE',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#1E40AF',
+        'video-canvas': '#0F172A',
+        'video-surface': '#1E293B',
+        'on-video': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-12': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '40px',
+        'section': '48px',
+        'sidebar-width': '248px',
+        'header-height': '68px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex w-sidebar-width shrink-0 bg-surface border-r border-outline-variant flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-12 px-gutter-sm py-gutter-xs">
+          <span class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3"></circle><circle cx="17" cy="17" r="3"></circle><path d="M10 7h4a3 3 0 0 1 3 3v4"></path><path d="M14 17h-4a3 3 0 0 1-3-3v-4"></path></svg>
+          </span>
+          <span class="font-headline text-title-md text-primary">PeerLearn</span>
+        </a>
+        <nav aria-label="Sidebar" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-12 font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Learning</span>
+            <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">home</span><span>Dashboard</span></a>
+            <a href="../discover/DiscoverStudents.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded bg-primary-container text-on-primary-container font-label text-label-md"><span class="material-symbols-outlined text-[18px]">explore</span><span>Discover</span></a>
+            <a href="../sessions/LearningSessions.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">calendar_month</span><span>Learning Sessions</span></a>
+            <a href="../credits/SkillCredits.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">toll</span><span>Skill Credits</span></a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-12 font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Communication</span>
+            <a href="../connections/Connections.html" class="flex items-center justify-between h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="flex items-center gap-gutter-12"><span class="material-symbols-outlined text-[18px]">group</span><span>Connections</span></span><span class="px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">2</span></a>
+            <a href="../messages/Messages.html" class="flex items-center justify-between h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="flex items-center gap-gutter-12"><span class="material-symbols-outlined text-[18px]">chat</span><span>Messages</span></span><span class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">3</span></a>
+            <a href="../video-call/VideoCall.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">call</span><span>Calls</span></a>
+            <a href="../notifications/Notifications.html" class="flex items-center justify-between h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="flex items-center gap-gutter-12"><span class="material-symbols-outlined text-[18px]">notifications</span><span>Notifications</span></span><span class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">4</span></a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-12 font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Account</span>
+            <a href="../my-profile/MyProfile.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">person</span><span>My Profile</span></a>
+            <a href="../settings/Settings.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></a>
+            <a href="../auth-login/Login.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-error-container hover:text-on-error-container font-label text-label-md"><span class="material-symbols-outlined text-[18px]">logout</span><span>Logout</span></a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-outline-variant">
+        <a href="../my-profile/MyProfile.html" class="flex items-center gap-gutter-12 p-gutter-sm rounded hover:bg-surface-secondary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHjbL_UPhjS9W_VWXFzqCaoH_luL_9L8HPmp5xWgLq64Uy-fs9YB8Az6Wt0aPv0EGpM0mCz08Nt0zibWZ_pNbzml3yFIu1EpCMWnX493x_5mfR6cj6Lterkm9iALhseWeb-3jFzDNi2F5Supa0-U6dVGSbwZlIgMQBbK6FuNQstWedG1s3eIQfGgXldzGr6YzCLD5MlJTQrHNhukW3s57sM2Lx2j91xkfIBL9x80ubD4fTi28" alt="Alex Rivera" class="w-9 h-9 rounded-full object-cover border border-outline-variant">
+          <div class="min-w-0"><p class="font-label text-label-md text-on-surface truncate">Alex Rivera</p><p class="font-label text-label-sm text-on-surface-muted truncate">Online · UC Berkeley</p></div>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-header-height bg-surface border-b border-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Discover Students</h1>
+        <div class="flex items-center gap-gutter-md">
+          <div class="relative hidden sm:flex items-center w-72">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-gutter-12 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search skills, students, or colleges..." class="w-full h-10 pl-gutter-2xl pr-gutter-12 rounded border border-outline-variant bg-background text-on-surface placeholder:text-on-surface-muted font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </div>
+          <a href="../credits/SkillCredits.html" class="inline-flex items-center gap-gutter-xs h-9 px-gutter-12 rounded-full bg-primary-container border border-outline-hover text-on-primary-container font-label text-label-md tabular-nums">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">toll</span>
+            <span>24.00 Credits</span>
+          </a>
+          <a href="../notifications/Notifications.html" aria-label="Notifications" class="relative w-10 h-10 rounded border border-outline-variant bg-surface flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:border-outline-hover">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-primary absolute top-2 right-2"></span>
+          </a>
+          <a href="../my-profile/MyProfile.html" aria-label="My Profile">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHjbL_UPhjS9W_VWXFzqCaoH_luL_9L8HPmp5xWgLq64Uy-fs9YB8Az6Wt0aPv0EGpM0mCz08Nt0zibWZ_pNbzml3yFIu1EpCMWnX493x_5mfR6cj6Lterkm9iALhseWeb-3jFzDNi2F5Supa0-U6dVGSbwZlIgMQBbK6FuNQstWedG1s3eIQfGgXldzGr6YzCLD5MlJTQrHNhukW3s57sM2Lx2j91xkfIBL9x80ubD4fTi28" alt="Alex Rivera" class="w-9 h-9 rounded-full object-cover border border-outline-variant">
+          </a>
+        </div>
+      </header>
+
+      <main class="p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-6xl w-full mx-auto">
+        <!-- Search & Enhanced Filters -->
+        <section class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-12">
+            <div class="md:col-span-4 relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-gutter-12 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" placeholder="Skill, student, or college..." class="w-full h-11 pl-gutter-2xl pr-gutter-12 rounded border border-outline-variant bg-surface text-on-surface placeholder:text-on-surface-muted font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+            </div>
+            <select aria-label="Proficiency" class="md:col-span-2 h-11 px-gutter-12 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option>All Proficiencies</option>
+              <option>Expert</option>
+              <option>Intermediate</option>
+              <option>Beginner</option>
+            </select>
+            <select aria-label="Minimum Rating" class="md:col-span-2 h-11 px-gutter-12 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option>Any Rating</option>
+              <option>4.5+ Stars</option>
+              <option>4.0+ Stars</option>
+            </select>
+            <select aria-label="Availability" class="md:col-span-2 h-11 px-gutter-12 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option>Any Availability</option>
+              <option>Online Now</option>
+              <option>Evenings &amp; Weekends</option>
+            </select>
+            <select aria-label="Sort by" class="md:col-span-2 h-11 px-gutter-12 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option>Best Skill Match</option>
+              <option>Highest Rated</option>
+              <option>Most Sessions</option>
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-12 pt-gutter-sm border-t border-outline-variant">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs h-8 px-gutter-12 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]">verified_user</span> Community Trusted Teachers
+              </button>
+              <button type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs h-8 px-gutter-12 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]">fact_check</span> Evidence Submitted
+              </button>
+              <button type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs h-8 px-gutter-12 rounded-full bg-surface-secondary border border-outline-variant text-on-surface-variant font-label text-label-sm">
+                Mutual Matches
+              </button>
+            </div>
+            <button type="button" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">Clear filters</button>
+          </div>
+        </section>
+
+        <!-- Student Match Cards Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Card 1: Maya Chen -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant hover:border-outline-hover rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm hover:shadow-md transition-all duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-12">
+                <div class="flex items-center gap-gutter-12">
+                  <div class="relative shrink-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCW0tW6FYw8mOVugy_dh-iEM_mtBRMdsJjqdw9wsqJ_bEEYfE5RbKZg1eIEjW5gnRQ_nvkF74zQcWxK17kdcTvCPP4nVQlKpioHTBmd6QO57IJa_jGF7N25FwfeghCeiCRB2D49zTk6NYSPv1U6lXcVQm521yIbuC-NSrcqHaUPJjhPEct_9jCypTuZX_C40TdUEgQY_shbtm3CNTXGZ8SHSgjUfLHVHlIET-RkdFs-3eDpLhQ" alt="Maya Chen" class="w-12 h-12 rounded-full object-cover border border-outline-variant">
+                    <span class="w-3 h-3 rounded-full bg-success border-2 border-surface absolute bottom-0 right-0" title="Online now"></span>
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-gutter-xs">
+                      <h2 class="font-title text-title-md text-on-surface">Maya Chen</h2>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" title="Earned via 14 successful sessions and positive learner feedback">
+                        <span class="material-symbols-outlined text-[13px]">verified_user</span> Trusted Teacher
+                      </span>
+                    </div>
+                    <p class="font-label text-label-sm text-on-surface-muted">Stanford University · Product Design</p>
+                  </div>
+                </div>
+                <span class="px-gutter-12 py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums shrink-0">94% Skill Match</span>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-on-surface-variant bg-background border border-outline-variant rounded px-gutter-12 py-gutter-sm">
+                <span class="inline-flex items-center gap-1 text-on-surface tabular-nums"><span class="material-symbols-outlined text-[15px] text-warning" style="font-variation-settings: &#39;FILL&#39; 1;">star</span> 4.9 (14 sessions)</span>
+                <span class="inline-flex items-center gap-1 text-on-success-container"><span class="material-symbols-outlined text-[15px]">check_circle</span> Evidence Submitted (Cert, GitHub, Project)</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-12">
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-muted mb-gutter-xs">Can Teach</p>
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">UI/UX Design (Expert)</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm">Figma</span>
+                  </div>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-muted mb-gutter-xs">Wants to Learn</p>
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">React</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm">TypeScript</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+              <a href="../student-profile/StudentProfile.html" class="flex-1 h-10 px-gutter-12 rounded bg-surface border border-outline-variant text-on-surface hover:border-outline-hover font-label text-label-md inline-flex items-center justify-center whitespace-nowrap">View Profile &amp; Evidence</a>
+              <a href="../session-booking/SessionBooking.html" class="flex-1 h-10 px-gutter-12 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md inline-flex items-center justify-center whitespace-nowrap">Request Session</a>
+            </footer>
+          </article>
+
+          <!-- Card 2: Marcus Vance -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant hover:border-outline-hover rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm hover:shadow-md transition-all duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-12">
+                <div class="flex items-center gap-gutter-12">
+                  <div class="relative shrink-0">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzkacutHCrulaPGxTIfPQXmSolkp79ezU-_TnfJ6NTDle00M4RrabGzIkfLh_Z92TnnYXKguTIz4Qb8fl3uw-j9dOQxci__Jn4GC8nJt4GADiqTdrp8xZiOCtQaTxOshAYG7rm-P6bJB91iKc6f5yd51Gm7Le1V4gQKzGvSdUYCybuZEXCNkoy6CsVBsAEoV7qPevAC5Irhh0L_pA8hNUr18bBj7WNBTZmTLeXijYMxd21ul_ZBg" alt="Marcus Vance" class="w-12 h-12 rounded-full object-cover border border-outline-variant">
+                    <span class="w-3 h-3 rounded-full bg-success border-2 border-surface absolute bottom-0 right-0" title="Online now"></span>
+                  </div>
+                  <div>
+                    <div class="flex flex-wrap items-center gap-gutter-xs">
+                      <h2 class="font-title text-title-md text-on-surface">Marcus Vance</h2>
+                      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" title="Earned via 11 successful sessions and positive learner feedback">
+                        <span class="material-symbols-outlined text-[13px]">verified_user</span> Trusted Teacher
+                      </span>
+                    </div>
+                    <p class="font-label text-label-sm text-on-surface-muted">MIT · Electrical Engineering &amp; CS</p>
+                  </div>
+                </div>
+                <span class="px-gutter-12 py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums shrink-0">88% Skill Match</span>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-on-surface-variant bg-background border border-outline-variant rounded px-gutter-12 py-gutter-sm">
+                <span class="inline-flex items-center gap-1 text-on-surface tabular-nums"><span class="material-symbols-outlined text-[15px] text-warning" style="font-variation-settings: &#39;FILL&#39; 1;">star</span> 4.8 (11 sessions)</span>
+                <span class="inline-flex items-center gap-1 text-on-success-container"><span class="material-symbols-outlined text-[15px]">check_circle</span> Evidence Submitted (GitHub, Project)</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-12">
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-muted mb-gutter-xs">Can Teach</p>
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Machine Learning (Expert)</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm">PyTorch</span>
+                  </div>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-muted mb-gutter-xs">Wants to Learn</p>
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">TypeScript</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm">GraphQL</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+              <a href="../student-profile/StudentProfile.html" class="flex-1 h-10 px-gutter-12 rounded bg-surface border border-outline-variant text-on-surface hover:border-outline-hover font-label text-label-md inline-flex items-center justify-center whitespace-nowrap">View Profile &amp; Evidence</a>
+              <a href="../session-booking/SessionBooking.html" class="flex-1 h-10 px-gutter-12 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md inline-flex items-center justify-center whitespace-nowrap">Request Session</a>
+            </footer>
+          </article>
+
+          <!-- Card 3: Priya Patel (Intermediate, Evidence Submitted, Not yet Trusted Teacher) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant hover:border-outline-hover rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm hover:shadow-md transition-all duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-12">
+                <div class="flex items-center gap-gutter-12">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkSI1g80vlFcXg8IcpTpFLbwTkfOz3In1RyifU_2VWgOPkSntzYuK8Ec4weP4YvpRGNXRZBYFN_v8tpbI7f3BX5WHmR5p-mXrCIv_LSH8B0zGxnpr_GKYZ05fmQQMeH9yQP-Uq7EHrDgTcateVZUfM2ZCFkN3QXZx6KAaK0USC7gggQuUHWaFcZLEOwuXEj1c6Yf0tCbOU4cLLiMVwZFnqjFPgDwjqGx82VSqR05tMDJaVtu0" alt="Priya Patel" class="w-12 h-12 rounded-full object-cover border border-outline-variant">
+                  <div>
+                    <h2 class="font-title text-title-md text-on-surface">Priya Patel</h2>
+                    <p class="font-label text-label-sm text-on-surface-muted">University of Washington · Data Science</p>
+                  </div>
+                </div>
+                <span class="px-gutter-12 py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums shrink-0">76% Skill Match</span>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-on-surface-variant bg-background border border-outline-variant rounded px-gutter-12 py-gutter-sm">
+                <span class="inline-flex items-center gap-1 text-on-surface tabular-nums"><span class="material-symbols-outlined text-[15px] text-warning" style="font-variation-settings: &#39;FILL&#39; 1;">star</span> 4.7 (4 sessions)</span>
+                <span class="inline-flex items-center gap-1 text-on-success-container"><span class="material-symbols-outlined text-[15px]">check_circle</span> Evidence Submitted (Cert)</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-12">
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-muted mb-gutter-xs">Can Teach</p>
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">SQL (Intermediate)</span>
+                  </div>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-muted mb-gutter-xs">Wants to Learn</p>
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm">Public Speaking</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+              <a href="../student-profile/StudentProfile.html" class="flex-1 h-10 px-gutter-12 rounded bg-surface border border-outline-variant text-on-surface hover:border-outline-hover font-label text-label-md inline-flex items-center justify-center whitespace-nowrap">View Profile &amp; Evidence</a>
+              <a href="../session-booking/SessionBooking.html" class="flex-1 h-10 px-gutter-12 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md inline-flex items-center justify-center whitespace-nowrap">Request Session</a>
+            </footer>
+          </article>
+
+          <!-- Card 4: Liam O'Connor -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant hover:border-outline-hover rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm hover:shadow-md transition-all duration-state-change">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-12">
+                <div class="flex items-center gap-gutter-12">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAirIC2QlQaesO7pqUbKnJtsGxJ8NNELfhLcWwWHAxPWYSLmOCLBhwRu0KlkEqVCGpwOwdx7zVCUALdQv9Qo850OXY9B64iqZvaqAa4xPVGAd7ZQqlepAeJnrN-QXaVbdba71cPa5wfM7Ps-D18VPPeqM26_I6bcSQCeGvrjHR55CfOv_htGH2msngwd1wYjG77E8Hguop1nFkhTPg4H4e-6DqT1fpIFGF439KQy8TwhWVZvU" alt="Liam O&#39;Connor" class="w-12 h-12 rounded-full object-cover border border-outline-variant">
+                  <div>
+                    <h2 class="font-title text-title-md text-on-surface">Liam O&#39;Connor</h2>
+                    <p class="font-label text-label-sm text-on-surface-muted">Carnegie Mellon · Information Systems</p>
+                  </div>
+                </div>
+                <span class="px-gutter-12 py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums shrink-0">71% Skill Match</span>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-on-surface-variant bg-background border border-outline-variant rounded px-gutter-12 py-gutter-sm">
+                <span class="inline-flex items-center gap-1 text-on-surface tabular-nums"><span class="material-symbols-outlined text-[15px] text-warning" style="font-variation-settings: &#39;FILL&#39; 1;">star</span> 4.6 (6 sessions)</span>
+                <span class="inline-flex items-center gap-1 text-on-success-container"><span class="material-symbols-outlined text-[15px]">check_circle</span> Evidence Submitted (Project)</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-12">
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-muted mb-gutter-xs">Can Teach</p>
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-secondary text-on-surface-variant font-label text-label-sm">Product Strategy (Intermediate)</span>
+                  </div>
+                </div>
+                <div>
+                  <p class="font-label text-label-sm text-on-surface-muted mb-gutter-xs">Wants to Learn</p>
+                  <div class="flex flex-wrap gap-gutter-xs">
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Python</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">React</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center gap-gutter-sm pt-gutter-md border-t border-outline-variant">
+              <a href="../student-profile/StudentProfile.html" class="flex-1 h-10 px-gutter-12 rounded bg-surface border border-outline-variant text-on-surface hover:border-outline-hover font-label text-label-md inline-flex items-center justify-center whitespace-nowrap">View Profile &amp; Evidence</a>
+              <a href="../session-booking/SessionBooking.html" class="flex-1 h-10 px-gutter-12 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md inline-flex items-center justify-center whitespace-nowrap">Request Session</a>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maya Chen — Student Profile — PeerLearn</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-pressed': '#3730A3',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'secondary': '#818CF8',
+        'surface-lavender': '#F5F3FF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-secondary': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'outline-hover': '#C7D2FE',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#1E40AF',
+        'video-canvas': '#0F172A',
+        'video-surface': '#1E293B',
+        'on-video': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-12': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '40px',
+        'section': '48px',
+        'sidebar-width': '248px',
+        'header-height': '68px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside class="hidden lg:flex w-sidebar-width shrink-0 bg-surface border-r border-outline-variant flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-12 px-gutter-sm py-gutter-xs">
+          <span class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="3"></circle><circle cx="17" cy="17" r="3"></circle><path d="M10 7h4a3 3 0 0 1 3 3v4"></path><path d="M14 17h-4a3 3 0 0 1-3-3v-4"></path></svg>
+          </span>
+          <span class="font-headline text-title-md text-primary">PeerLearn</span>
+        </a>
+        <nav aria-label="Sidebar" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-12 font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Learning</span>
+            <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">home</span><span>Dashboard</span></a>
+            <a href="../discover/DiscoverStudents.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded bg-primary-container text-on-primary-container font-label text-label-md"><span class="material-symbols-outlined text-[18px]">explore</span><span>Discover</span></a>
+            <a href="../sessions/LearningSessions.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">calendar_month</span><span>Learning Sessions</span></a>
+            <a href="../credits/SkillCredits.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">toll</span><span>Skill Credits</span></a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-12 font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Communication</span>
+            <a href="../connections/Connections.html" class="flex items-center justify-between h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="flex items-center gap-gutter-12"><span class="material-symbols-outlined text-[18px]">group</span><span>Connections</span></span><span class="px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">2</span></a>
+            <a href="../messages/Messages.html" class="flex items-center justify-between h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="flex items-center gap-gutter-12"><span class="material-symbols-outlined text-[18px]">chat</span><span>Messages</span></span><span class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">3</span></a>
+            <a href="../video-call/VideoCall.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">call</span><span>Calls</span></a>
+            <a href="../notifications/Notifications.html" class="flex items-center justify-between h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="flex items-center gap-gutter-12"><span class="material-symbols-outlined text-[18px]">notifications</span><span>Notifications</span></span><span class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">4</span></a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="px-gutter-12 font-label text-label-sm text-on-surface-muted uppercase tracking-wider">Account</span>
+            <a href="../my-profile/MyProfile.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">person</span><span>My Profile</span></a>
+            <a href="../settings/Settings.html" class="flex items-center gap-gutter-12 h-10 px-gutter-12 rounded text-on-surface-variant hover:bg-surface-secondary hover:text-on-surface font-label text-label-md"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-gutter-md border-t border-outline-variant">
+        <a href="../my-profile/MyProfile.html" class="flex items-center gap-gutter-12 p-gutter-sm rounded hover:bg-surface-secondary">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHjbL_UPhjS9W_VWXFzqCaoH_luL_9L8HPmp5xWgLq64Uy-fs9YB8Az6Wt0aPv0EGpM0mCz08Nt0zibWZ_pNbzml3yFIu1EpCMWnX493x_5mfR6cj6Lterkm9iALhseWeb-3jFzDNi2F5Supa0-U6dVGSbwZlIgMQBbK6FuNQstWedG1s3eIQfGgXldzGr6YzCLD5MlJTQrHNhukW3s57sM2Lx2j91xkfIBL9x80ubD4fTi28" alt="Alex Rivera" class="w-9 h-9 rounded-full object-cover border border-outline-variant">
+          <div class="min-w-0">
+            <p class="font-label text-label-md text-on-surface truncate">Alex Rivera</p>
+            <p class="font-label text-label-sm text-on-surface-muted truncate">Online · UC Berkeley</p>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Contextual Detail Header -->
+      <header class="h-header-height bg-surface border-b border-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex items-center gap-gutter-12">
+          <a href="../discover/DiscoverStudents.html" class="inline-flex items-center gap-gutter-xs h-9 px-gutter-12 rounded border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-outline-hover font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span>Back to Discover</span>
+          </a>
+          <h1 class="font-headline text-headline-md text-on-surface">Student Profile</h1>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="document.getElementById(&#39;request-modal&#39;).classList.remove(&#39;hidden&#39;)" class="inline-flex items-center gap-gutter-sm h-10 px-gutter-md rounded border border-outline-variant bg-surface text-on-surface hover:border-outline-hover font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]">person_add</span>
+            <span>Connect</span>
+          </button>
+          <a href="../session-booking/SessionBooking.html" class="inline-flex items-center gap-gutter-sm h-10 px-gutter-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]">calendar_add_on</span>
+            <span>Request Learning Session</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-6xl w-full mx-auto">
+        <!-- Profile Identity Card with Community Trusted Teacher Badge -->
+        <section class="bg-surface border border-outline-variant rounded-md p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-lg">
+            <div class="relative shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCW0tW6FYw8mOVugy_dh-iEM_mtBRMdsJjqdw9wsqJ_bEEYfE5RbKZg1eIEjW5gnRQ_nvkF74zQcWxK17kdcTvCPP4nVQlKpioHTBmd6QO57IJa_jGF7N25FwfeghCeiCRB2D49zTk6NYSPv1U6lXcVQm521yIbuC-NSrcqHaUPJjhPEct_9jCypTuZX_C40TdUEgQY_shbtm3CNTXGZ8SHSgjUfLHVHlIET-RkdFs-3eDpLhQ" alt="Maya Chen" class="w-20 h-20 rounded-full object-cover border border-outline-variant">
+              <span class="w-4 h-4 rounded-full bg-success border-2 border-surface absolute bottom-0 right-1"></span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <h2 class="font-headline text-headline-lg text-on-surface">Maya Chen</h2>
+                <span class="inline-flex items-center gap-1 px-gutter-12 py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" title="Earned through 14 successful teaching sessions and consistently positive learner feedback (not by uploading certificates alone).">
+                  <span class="material-symbols-outlined text-[15px]">verified_user</span>
+                  <span>Community Trusted Teacher</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-12 py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]">sync_alt</span> Mutual Match
+                </span>
+              </div>
+              <p class="font-body text-body-lg text-on-surface-variant">Stanford University · B.S. Product Design, Junior (Class of 2027)</p>
+              <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-on-surface-muted">
+                <span>Portfolio: <a href="#" class="text-primary hover:underline">mayachen.design</a></span>
+                <span>·</span>
+                <span>Tue, Thu, Sat · 4:00 PM – 8:00 PM PST</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-md bg-background border border-outline-variant rounded-md p-gutter-md shrink-0">
+            <div class="text-center px-gutter-sm">
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">4.9</p>
+              <p class="font-label text-label-sm text-on-surface-muted">Avg Rating</p>
+            </div>
+            <div class="text-center px-gutter-sm border-x border-outline-variant">
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">14</p>
+              <p class="font-label text-label-sm text-on-surface-muted">Sessions</p>
+            </div>
+            <div class="text-center px-gutter-sm">
+              <p class="font-headline text-headline-md text-on-success-container tabular-nums">98%</p>
+              <p class="font-label text-label-sm text-on-surface-muted">Success Rate</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Reputation Breakdown & Privacy Notice -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <!-- Left Main Column: Teaching Skills + Organized Evidence (8 cols) -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <!-- Bio -->
+            <section class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-md text-on-surface">About</h3>
+              <p class="font-body text-body-md text-on-surface-variant">
+                Junior studying Product Design at Stanford. I help peers master Figma component architecture, accessible color systems, and usability testing. Currently learning React and TypeScript to ship interactive prototypes.
+              </p>
+            </section>
+
+            <!-- Skill 1 + Evidence Organized Under It -->
+            <section class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-12 border-b border-outline-variant">
+                <div class="flex items-center gap-gutter-sm">
+                  <h3 class="font-headline text-headline-md text-on-surface">UI/UX Design &amp; Figma Systems</h3>
+                  <span class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Expert</span>
+                  <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]">check_circle</span> Evidence Submitted
+                  </span>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums">Skill Rating: 4.9 (10 sessions)</span>
+              </div>
+
+              <!-- Certificates Gallery & Project Showcase -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="border border-outline-variant rounded-md overflow-hidden bg-background flex flex-col">
+                  <button type="button" onclick="document.getElementById(&#39;cert-modal&#39;).classList.remove(&#39;hidden&#39;)" class="relative group text-left">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBiycNFbVlmk8HLcVN1IevqVpORBDyYO50CLFG_tP-Oy_TsNG2m8WiMCvp9lCisaMM8z-CXkAbRpJ3OJYS8wA6e3BNqzT2pOcyS5J1Pll51xO25nkRH4h1c480daUA_6SPjDdJBw4pbDSZ5-A2XfcZGv9RInVEIG9AgAH6XaBGqRsMqKD6875P5yGrLx_gIzeuiBjpwfuMheg30cmrBZfqOHohZEC8M6-wuQ9HjG3BxE-80" alt="UI/UX Design Systems Certificate" class="w-full h-36 object-cover">
+                    <span class="absolute bottom-2 right-2 px-gutter-sm py-0.5 rounded bg-on-surface/80 text-surface font-label text-label-sm inline-flex items-center gap-1">
+                      <span class="material-symbols-outlined text-[14px]">zoom_in</span> Preview
+                    </span>
+                  </button>
+                  <div class="p-gutter-12 flex flex-col gap-0.5">
+                    <p class="font-title text-title-md text-on-surface">Design Systems Specialization</p>
+                    <p class="font-label text-label-sm text-on-surface-muted">Coursera · Stanford Online · Click to zoom</p>
+                  </div>
+                </div>
+
+                <div class="border border-outline-variant rounded-md overflow-hidden bg-background flex flex-col">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAj_8YYAgOlAbOEewf44y_8BAAI-ZASHTIGOSWlm2EiTHOvB1PAwVgA7oTbJemHDtdXHZolrwsCLWZMogfXLrpqL4W2xiI8AggguA65jhnhd5_GoyB8RdWGk5ZIxaa6jO7IK8nRIPYre8386wc7ltghG6fAg7853owzPJOlX9t_NFz9cRbcZc455SaexO_STMCg3aOtytnONRsWTUMLF6-kjp5Ilx0VqzYb0gv-JumCNIfEoZAbmioQTRAqMrJa" alt="Stanford Campus Portal UI Kit" class="w-full h-36 object-cover">
+                  <div class="p-gutter-12 flex flex-col gap-gutter-xs">
+                    <p class="font-title text-title-md text-on-surface">Campus Portal UI Kit</p>
+                    <p class="font-body text-body-md text-on-surface-variant">Completed project with 40+ accessible Figma components.</p>
+                    <div class="flex items-center gap-gutter-md pt-1 font-label text-label-sm">
+                      <a href="#" class="text-primary hover:underline inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">code</span> GitHub Repo</a>
+                      <a href="#" class="text-primary hover:underline inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">open_in_new</span> Live Project</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Student Reviews & Session History -->
+            <section class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <h3 class="font-headline text-headline-md text-on-surface">Recent Learner Reviews</h3>
+              <div class="flex flex-col gap-gutter-12">
+                <article class="p-gutter-md rounded bg-background border border-outline-variant flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md text-on-surface">Liam O&#39;Connor · UI/UX Design (45 min)</span>
+                    <span class="font-label text-label-sm text-on-surface-muted">5.0 · Dec 4, 2026</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant">&#34;Maya structured our 10-minute intro clearly and walked through Figma variable tokens step by step.&#34;</p>
+                </article>
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Reputation & Learning Goals Column (4 cols) -->
+          <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+            <!-- Detailed Reputation Breakdown -->
+            <section class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-headline-md text-on-surface">Teacher Reputation</h3>
+                <span class="material-symbols-outlined text-[20px] text-success" title="Earned via consistent positive learner feedback">verified_user</span>
+              </div>
+              <div class="flex flex-col gap-gutter-sm font-body text-body-md">
+                <div class="flex justify-between"><span class="text-on-surface-variant">Technical knowledge</span><strong class="text-on-surface tabular-nums">4.9 / 5.0</strong></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">Teaching ability</span><strong class="text-on-surface tabular-nums">4.9 / 5.0</strong></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">Communication</span><strong class="text-on-surface tabular-nums">5.0 / 5.0</strong></div>
+                <div class="flex justify-between"><span class="text-on-surface-variant">Reliability</span><strong class="text-on-surface tabular-nums">4.8 / 5.0</strong></div>
+              </div>
+              <p class="font-label text-label-sm text-on-surface-muted pt-gutter-sm border-t border-outline-variant">
+                Community Trusted Teacher badge is earned through multiple successful sessions and positive learner reviews.
+              </p>
+            </section>
+
+            <!-- Wants to Learn -->
+            <section class="bg-surface border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-md text-on-surface">Skills Maya Wants to Learn</h3>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-gutter-12 py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">React</span>
+                <span class="px-gutter-12 py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">TypeScript</span>
+              </div>
+            </section>
+
+            <!-- Privacy Notice -->
+            <section class="bg-info-container border border-outline-hover rounded-md p-gutter-md flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-on-info-container mt-0.5">privacy_tip</span>
+              <p class="font-label text-label-sm text-on-info-container">
+                Privacy Notice: Students are reminded to redact unnecessary personal information (such as ID numbers or home addresses) before uploading publicly visible certificates.
+              </p>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Certificate Preview Modal with Zoom & Close Controls -->
+  <div id="cert-modal" class="hidden fixed inset-0 z-50 bg-on-surface/60 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-3xl bg-surface border border-outline-variant rounded-xl p-gutter-lg shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-headline-md text-on-surface">Certificate Preview — Design Systems Specialization</h3>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="zoomCert(1.15)" aria-label="Zoom in" class="w-9 h-9 rounded border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">zoom_in</span></button>
+          <button type="button" onclick="zoomCert(0.85)" aria-label="Zoom out" class="w-9 h-9 rounded border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">zoom_out</span></button>
+          <button type="button" onclick="document.getElementById(&#39;cert-modal&#39;).classList.add(&#39;hidden&#39;)" aria-label="Close" class="w-9 h-9 rounded border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></button>
+        </div>
+      </div>
+      <div class="bg-background border border-outline-variant rounded-md p-gutter-md overflow-hidden flex items-center justify-center">
+        <img id="cert-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBiycNFbVlmk8HLcVN1IevqVpORBDyYO50CLFG_tP-Oy_TsNG2m8WiMCvp9lCisaMM8z-CXkAbRpJ3OJYS8wA6e3BNqzT2pOcyS5J1Pll51xO25nkRH4h1c480daUA_6SPjDdJBw4pbDSZ5-A2XfcZGv9RInVEIG9AgAH6XaBGqRsMqKD6875P5yGrLx_gIzeuiBjpwfuMheg30cmrBZfqOHohZEC8M6-wuQ9HjG3BxE-80" alt="Certificate preview" class="max-h-[480px] object-contain transition-transform duration-state-change">
+      </div>
+    </div>
+  </div>
+
+  <!-- Connection Request Modal -->
+  <div id="request-modal" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-lg bg-surface border border-outline-variant rounded-xl p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-headline-md text-on-surface">Send Connection Request</h3>
+        <button type="button" onclick="document.getElementById(&#39;request-modal&#39;).classList.add(&#39;hidden&#39;)" aria-label="Close modal" class="w-9 h-9 rounded border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></button>
+      </div>
+      <textarea rows="3" class="p-gutter-12 rounded border border-outline-variant bg-surface font-body text-body-md">Hi Maya! I saw your UI/UX portfolio and would love to exchange React help for a Figma systems session.</textarea>
+      <div class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" onclick="document.getElementById(&#39;request-modal&#39;).classList.add(&#39;hidden&#39;)" class="h-10 px-gutter-md rounded border border-outline-variant font-label text-label-lg">Cancel</button>
+        <a href="../connections/Connections.html" class="h-10 px-gutter-lg rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center">Send Request</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let scale = 1;
+    function zoomCert(factor) {
+      scale = Math.min(2, Math.max(0.75, scale * factor));
+      document.getElementById('cert-img').style.transform = 'scale(' + scale + ')';
+    }
+  </script>
+
+
+</body></html>

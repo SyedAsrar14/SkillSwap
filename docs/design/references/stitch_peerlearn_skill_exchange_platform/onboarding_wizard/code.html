@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Setup &amp; Skill Authentication — PeerLearn</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-pressed': '#3730A3',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'secondary': '#818CF8',
+        'surface-lavender': '#F5F3FF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-secondary': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'outline-hover': '#C7D2FE',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#1E40AF',
+        'video-canvas': '#0F172A',
+        'video-surface': '#1E293B',
+        'on-video': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-12': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '40px',
+        'section': '48px',
+        'sidebar-width': '248px',
+        'header-height': '68px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Onboarding Top Bar -->
+    <header class="bg-surface border-b border-outline-variant h-header-height px-gutter-xl flex items-center justify-between">
+      <div class="flex items-center gap-gutter-12">
+        <span class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="7" cy="7" r="3"></circle>
+            <circle cx="17" cy="17" r="3"></circle>
+            <path d="M10 7h4a3 3 0 0 1 3 3v4"></path>
+            <path d="M14 17h-4a3 3 0 0 1-3-3v-4"></path>
+          </svg>
+        </span>
+        <span class="font-headline text-title-md text-primary">PeerLearn</span>
+        <span class="font-label text-label-sm text-on-surface-muted">/ Mandatory Teacher Onboarding</span>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <span class="px-gutter-12 py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm tabular-nums">65% Complete · 1 Evidence Missing</span>
+      </div>
+    </header>
+
+    <!-- 5-Step Progress Indicator -->
+    <div class="bg-surface border-b border-outline-variant px-gutter-xl py-gutter-12">
+      <div class="max-w-4xl mx-auto grid grid-cols-5 gap-gutter-sm">
+        <button type="button" onclick="showStep(1)" class="text-left flex flex-col gap-gutter-xs">
+          <div class="h-1.5 rounded-full bg-success"></div>
+          <span class="font-label text-label-sm text-on-success-container hidden md:block">1. Personal Info</span>
+        </button>
+        <button type="button" onclick="showStep(2)" class="text-left flex flex-col gap-gutter-xs">
+          <div class="h-1.5 rounded-full bg-success"></div>
+          <span class="font-label text-label-sm text-on-success-container hidden md:block">2. Skills I Can Teach</span>
+        </button>
+        <button type="button" onclick="showStep(3)" class="text-left flex flex-col gap-gutter-xs">
+          <div class="h-1.5 rounded-full bg-primary"></div>
+          <span class="font-label text-label-sm text-primary hidden md:block">3. Skill Authentication</span>
+        </button>
+        <button type="button" onclick="showStep(4)" class="text-left flex flex-col gap-gutter-xs">
+          <div class="h-1.5 rounded-full bg-surface-secondary"></div>
+          <span class="font-label text-label-sm text-on-surface-muted hidden md:block">4. Skills to Learn</span>
+        </button>
+        <button type="button" onclick="showStep(5)" class="text-left flex flex-col gap-gutter-xs">
+          <div class="h-1.5 rounded-full bg-surface-secondary"></div>
+          <span class="font-label text-label-sm text-on-surface-muted hidden md:block">5. Review &amp; Publish</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Wizard Content -->
+    <main class="flex-1 flex items-center justify-center p-gutter-lg lg:p-gutter-xl">
+      <div class="w-full max-w-3xl bg-surface border border-outline-variant rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <!-- Incomplete Requirements Notice -->
+        <div class="bg-warning-container border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-12">
+          <span class="material-symbols-outlined text-[20px] text-on-warning-container mt-0.5">info</span>
+          <div class="flex flex-col gap-0.5">
+            <p class="font-label text-label-md text-on-warning-container">Teaching profile unpublished until evidence is submitted</p>
+            <p class="font-body text-body-md text-on-warning-container">Submit at least one qualifying piece of evidence (certificate, GitHub repo, or completed project) for every teaching skill. No quizzes or tests required.</p>
+          </div>
+        </div>
+
+        <!-- Step 3: Mandatory Skill Authentication (Default Active) -->
+        <section id="step-3" class="step-pane flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-primary">Step 3 of 5 · Mandatory Skill Authentication</span>
+            <h1 class="font-headline text-headline-lg text-on-surface">Authenticate your teaching skills</h1>
+            <p class="font-body text-body-md text-on-surface-variant">Select your proficiency level and attach supporting evidence for each skill you plan to teach. Learning skills do not require authentication.</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-12">
+            <!-- Teaching Skill 1: Evidence Submitted -->
+            <div class="p-gutter-md rounded-md border border-outline-variant bg-background flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="font-title text-title-md text-on-surface">React</span>
+                  <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]">check_circle</span> Evidence Submitted
+                  </span>
+                </div>
+                <p class="font-label text-label-sm text-on-surface-muted">Attached: GitHub Repo (peerlearn-ui-kit) · Certificate PDF</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <select aria-label="React proficiency" class="h-10 px-gutter-12 rounded border border-outline-variant bg-surface font-label text-label-md">
+                  <option>Beginner</option>
+                  <option>Intermediate</option>
+                  <option selected>Expert</option>
+                </select>
+                <button type="button" onclick="openAuthModal(&#39;React&#39;)" class="h-10 px-gutter-md rounded border border-outline-variant bg-surface hover:border-outline-hover font-label text-label-md text-on-surface inline-flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-[16px]">edit</span>
+                  <span>Edit Evidence</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Teaching Skill 2: Evidence Required -->
+            <div class="p-gutter-md rounded-md border-2 border-warning bg-warning-container/30 flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <span class="font-title text-title-md text-on-surface">Python</span>
+                  <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]">pending</span> Evidence Required
+                  </span>
+                </div>
+                <p class="font-label text-label-sm text-on-warning-container">Upload a certificate, GitHub repository, or project to publish this skill</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <select aria-label="Python proficiency" class="h-10 px-gutter-12 rounded border border-outline-variant bg-surface font-label text-label-md">
+                  <option>Beginner</option>
+                  <option selected>Intermediate</option>
+                  <option>Expert</option>
+                </select>
+                <button type="button" onclick="openAuthModal(&#39;Python&#39;)" class="h-10 px-gutter-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-md inline-flex items-center gap-gutter-xs whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[16px]">upload_file</span>
+                  <span>Authenticate Your Skill</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Learning Skills Note -->
+          <div class="p-gutter-12 rounded bg-surface-secondary border border-outline-variant flex items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-md text-on-surface-variant">Want to add another teaching skill? Supporting evidence will be required before publishing.</span>
+            <button type="button" class="font-label text-label-md text-primary hover:underline shrink-0">+ Add Skill</button>
+          </div>
+        </section>
+
+        <!-- Footer Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-outline-variant">
+          <a href="../auth-register/Register.html" class="inline-flex items-center justify-center gap-gutter-xs h-10 px-gutter-md rounded bg-surface border border-outline-variant text-on-surface hover:border-outline-hover font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            <span>Back</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" disabled title="Submit evidence for all teaching skills to enable" class="h-10 px-gutter-lg rounded bg-surface-secondary text-on-surface-muted border border-outline-variant font-label text-label-lg cursor-not-allowed">
+              Complete Profile (Evidence Required)
+            </button>
+            <a href="../dashboard/Dashboard.html" class="h-10 px-gutter-md rounded border border-outline-variant text-on-surface font-label text-label-md inline-flex items-center">
+              Preview Dashboard
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Authenticate Your Skill Modal -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-on-surface/40 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-2xl bg-surface border border-outline-variant rounded-xl p-gutter-xl shadow-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-headline text-headline-md text-on-surface">Authenticate Your Skill: <span id="modal-skill-name" class="text-primary">Python</span></h2>
+          <p class="font-label text-label-sm text-on-surface-muted">Submit at least one qualifying piece of evidence. Redact sensitive personal details before uploading.</p>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;auth-modal&#39;).classList.add(&#39;hidden&#39;)" aria-label="Close modal" class="w-9 h-9 rounded border border-outline-variant flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></button>
+      </div>
+
+      <!-- Certificate Drag & Drop Upload -->
+      <div class="border-2 border-dashed border-outline-hover bg-primary-container/30 rounded-md p-gutter-lg text-center flex flex-col items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-[28px] text-primary">cloud_upload</span>
+        <p class="font-label text-label-md text-on-surface">Drag &amp; drop certificate (PDF, PNG, JPG) or <button type="button" class="text-primary underline">browse files</button></p>
+        <p class="font-label text-label-sm text-on-surface-muted">Max 10MB · Uploaded files can be previewed or removed anytime</p>
+      </div>
+
+      <!-- Uploaded Evidence Preview Row -->
+      <div class="p-gutter-12 rounded bg-background border border-outline-variant flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary">description</span>
+          <div>
+            <p class="font-label text-label-md text-on-surface">CS61A_Python_Certificate.pdf</p>
+            <p class="font-label text-label-sm text-on-surface-muted">1.4 MB · Ready</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" class="font-label text-label-sm text-primary hover:underline">Preview</button>
+          <button type="button" class="font-label text-label-sm text-error hover:underline">Remove</button>
+        </div>
+      </div>
+
+      <!-- GitHub & Project Fields -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-12">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">GitHub Repository URL</span>
+          <input type="url" placeholder="https://github.com/username/project" class="h-11 px-gutter-12 rounded border border-outline-variant bg-surface font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Optional Portfolio URL</span>
+          <input type="url" placeholder="https://alexrivera.dev" class="h-11 px-gutter-12 rounded border border-outline-variant bg-surface font-body text-body-md">
+        </label>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-12">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Completed Project Title</span>
+          <input type="text" placeholder="e.g., Async Web Scraper CLI" class="h-11 px-gutter-12 rounded border border-outline-variant bg-surface font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">Project URL / Screenshots</span>
+          <input type="url" placeholder="https://demo.example.com" class="h-11 px-gutter-12 rounded border border-outline-variant bg-surface font-body text-body-md">
+        </label>
+      </div>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface">Project Description</span>
+        <textarea rows="2" placeholder="Briefly describe what you built and the skills demonstrated..." class="p-gutter-12 rounded border border-outline-variant bg-surface font-body text-body-md"></textarea>
+      </label>
+
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+        <button type="button" onclick="document.getElementById(&#39;auth-modal&#39;).classList.add(&#39;hidden&#39;)" class="h-10 px-gutter-md rounded border border-outline-variant font-label text-label-lg">Cancel</button>
+        <button type="button" onclick="document.getElementById(&#39;auth-modal&#39;).classList.add(&#39;hidden&#39;)" class="h-10 px-gutter-lg rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Submit Evidence</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openAuthModal(skill) {
+      document.getElementById('modal-skill-name').textContent = skill;
+      document.getElementById('auth-modal').classList.remove('hidden');
+    }
+    function showStep(n) {
+      // Visual step switcher hook
+    }
+  </script>
+
+
+</body></html>

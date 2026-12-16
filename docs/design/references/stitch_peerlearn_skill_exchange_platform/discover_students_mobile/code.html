@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discover — PeerLearn Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-pressed': '#3730A3',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'secondary': '#818CF8',
+        'surface-lavender': '#F5F3FF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-secondary': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'outline-hover': '#C7D2FE',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#1E40AF',
+        'video-canvas': '#0F172A',
+        'video-surface': '#1E293B',
+        'on-video': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-12': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '40px',
+        'section': '48px',
+        'sidebar-width': '248px',
+        'header-height': '68px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] pb-20 antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-gutter-md h-16 flex items-center justify-between">
+    <h1 class="font-headline text-title-md text-on-surface">Discover</h1>
+    <div class="flex items-center gap-gutter-sm">
+      <a href="../credits/SkillCredits.html" class="inline-flex items-center gap-gutter-xs h-8 px-gutter-12 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums">24.00 Credits</a>
+      <a href="../notifications/Notifications.html" aria-label="Notifications" class="w-9 h-9 rounded border border-outline-variant flex items-center justify-center text-on-surface-variant">
+        <span class="material-symbols-outlined text-[18px]">notifications</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+    <div class="relative flex items-center">
+      <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-gutter-12 pointer-events-none">search</span>
+      <input type="search" placeholder="Search skills or students..." class="w-full h-11 pl-gutter-2xl pr-gutter-12 rounded border border-outline-variant bg-surface font-body text-body-md">
+    </div>
+
+    <div class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+      <button type="button" class="shrink-0 h-8 px-gutter-12 rounded-full bg-success-container text-on-success-container font-label text-label-sm inline-flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">verified_user</span>Trusted Teachers</button>
+      <button type="button" class="shrink-0 h-8 px-gutter-12 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Evidence Submitted</button>
+      <button type="button" class="shrink-0 h-8 px-gutter-12 rounded-full bg-surface border border-outline-variant text-on-surface-variant font-label text-label-sm">4.5+ Rating</button>
+    </div>
+
+    <article class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-12">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-12">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCW0tW6FYw8mOVugy_dh-iEM_mtBRMdsJjqdw9wsqJ_bEEYfE5RbKZg1eIEjW5gnRQ_nvkF74zQcWxK17kdcTvCPP4nVQlKpioHTBmd6QO57IJa_jGF7N25FwfeghCeiCRB2D49zTk6NYSPv1U6lXcVQm521yIbuC-NSrcqHaUPJjhPEct_9jCypTuZX_C40TdUEgQY_shbtm3CNTXGZ8SHSgjUfLHVHlIET-RkdFs-3eDpLhQ" alt="Maya Chen" class="w-11 h-11 rounded-full object-cover">
+          <div>
+            <h2 class="font-title text-title-md text-on-surface">Maya Chen</h2>
+            <p class="font-label text-label-sm text-on-surface-muted">Stanford · 4.9 (14 sessions)</p>
+          </div>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums shrink-0">94% Match</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-xs">
+        <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm inline-flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">verified_user</span> Trusted Teacher</span>
+        <span class="px-gutter-sm py-0.5 rounded-full bg-background border border-outline-variant text-on-success-container font-label text-label-sm">Evidence Submitted</span>
+      </div>
+      <p class="font-body text-body-md text-on-surface-variant">Teaches <strong class="text-on-surface">UI/UX Design (Expert)</strong> · Learns <strong class="text-on-surface">React</strong></p>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../student-profile/StudentProfile.html" class="flex-1 h-10 rounded border border-outline-variant text-on-surface font-label text-label-md inline-flex items-center justify-center">View Evidence</a>
+        <a href="../session-booking/SessionBooking.html" class="flex-1 h-10 rounded bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center">Book Session</a>
+      </div>
+    </article>
+
+    <article class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-12">
+      <div class="flex items-start justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-12">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzkacutHCrulaPGxTIfPQXmSolkp79ezU-_TnfJ6NTDle00M4RrabGzIkfLh_Z92TnnYXKguTIz4Qb8fl3uw-j9dOQxci__Jn4GC8nJt4GADiqTdrp8xZiOCtQaTxOshAYG7rm-P6bJB91iKc6f5yd51Gm7Le1V4gQKzGvSdUYCybuZEXCNkoy6CsVBsAEoV7qPevAC5Irhh0L_pA8hNUr18bBj7WNBTZmTLeXijYMxd21ul_ZBg" alt="Marcus Vance" class="w-11 h-11 rounded-full object-cover">
+          <div>
+            <h2 class="font-title text-title-md text-on-surface">Marcus Vance</h2>
+            <p class="font-label text-label-sm text-on-surface-muted">MIT · 4.8 (11 sessions)</p>
+          </div>
+        </div>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums shrink-0">88% Match</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-xs">
+        <span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm inline-flex items-center gap-1"><span class="material-symbols-outlined text-[13px]">verified_user</span> Trusted Teacher</span>
+        <span class="px-gutter-sm py-0.5 rounded-full bg-background border border-outline-variant text-on-success-container font-label text-label-sm">Evidence Submitted</span>
+      </div>
+      <p class="font-body text-body-md text-on-surface-variant">Teaches <strong class="text-on-surface">Machine Learning (Expert)</strong> · Learns <strong class="text-on-surface">TypeScript</strong></p>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../student-profile/StudentProfile.html" class="flex-1 h-10 rounded border border-outline-variant text-on-surface font-label text-label-md inline-flex items-center justify-center">View Evidence</a>
+        <a href="../session-booking/SessionBooking.html" class="flex-1 h-10 rounded bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center">Book Session</a>
+      </div>
+    </article>
+  </main>
+
+  <nav aria-label="Mobile Navigation" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline-variant h-16 grid grid-cols-5">
+    <a href="../dashboard/Dashboard.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted min-w-0">
+      <span class="material-symbols-outlined text-[20px]">home</span>
+      <span class="font-label text-label-sm truncate">Home</span>
+    </a>
+    <a href="../discover-mobile/DiscoverMobile.html" class="flex flex-col items-center justify-center gap-0.5 text-primary min-w-0">
+      <span class="material-symbols-outlined text-[20px]">explore</span>
+      <span class="font-label text-label-sm truncate">Discover</span>
+    </a>
+    <a href="../connections/Connections.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted min-w-0">
+      <span class="material-symbols-outlined text-[20px]">group</span>
+      <span class="font-label text-label-sm truncate">Connect</span>
+    </a>
+    <a href="../messages/Messages.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted min-w-0">
+      <span class="material-symbols-outlined text-[20px]">chat</span>
+      <span class="font-label text-label-sm truncate">Messages</span>
+    </a>
+    <a href="../my-profile/MyProfile.html" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted min-w-0">
+      <span class="material-symbols-outlined text-[20px]">person</span>
+      <span class="font-label text-label-sm truncate">Profile</span>
+    </a>
+  </nav>
+
+
+</body></html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Learning Room — PeerLearn</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-pressed': '#3730A3',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'secondary': '#818CF8',
+        'surface-lavender': '#F5F3FF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-secondary': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'outline-hover': '#C7D2FE',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#1E40AF',
+        'video-canvas': '#0F172A',
+        'video-surface': '#1E293B',
+        'on-video': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-12': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '40px',
+        'section': '48px',
+        'sidebar-width': '248px',
+        'header-height': '68px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-video-canvas text-on-video font-body min-h-[1024px] antialiased flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Top Classroom Bar -->
+  <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+    <div class="flex items-center gap-gutter-12">
+      <a href="../sessions/LearningSessions.html" class="w-10 h-10 rounded bg-video-surface flex items-center justify-center text-on-video hover:opacity-90" aria-label="Back to sessions">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </a>
+      <div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <h1 class="font-title text-title-md text-on-video">UI/UX Design &amp; Figma Tokens</h1>
+          <span class="px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">8.00 Credits in Escrow</span>
+        </div>
+        <p class="font-label text-label-sm text-outline">Teacher: Maya Chen · Learner: Alex Rivera (You)</p>
+      </div>
+    </div>
+
+    <!-- Timers & Layout Mode Switcher -->
+    <div class="flex flex-wrap items-center gap-gutter-sm">
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-12 py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-mono text-mono-md tabular-nums">
+        <span class="material-symbols-outlined text-[16px]">timer</span>
+        <span>Intro: 00:08 remaining</span>
+      </div>
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-12 py-gutter-xs rounded-full bg-video-surface font-mono text-mono-md text-on-video tabular-nums">
+        <span class="w-2 h-2 rounded-full bg-success"></span>
+        <span>Total: 44:52</span>
+      </span>
+      <button type="button" onclick="document.getElementById(&#39;intro-decision-modal&#39;).classList.remove(&#39;hidden&#39;)" class="h-9 px-gutter-12 rounded bg-primary text-on-primary font-label text-label-sm">
+        Preview Intro Decision
+      </button>
+    </div>
+  </header>
+
+  <!-- Classroom Mode Bar -->
+  <div class="flex flex-wrap items-center justify-between gap-gutter-sm my-gutter-sm">
+    <div class="inline-flex items-center gap-gutter-xs p-1 rounded bg-video-surface">
+      <button type="button" onclick="setMode(&#39;video&#39;, this)" class="mode-btn px-gutter-12 py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm">Video Mode</button>
+      <button type="button" onclick="setMode(&#39;presentation&#39;, this)" class="mode-btn px-gutter-12 py-1 rounded-sm text-outline hover:text-on-video font-label text-label-sm">Presentation Mode</button>
+      <button type="button" onclick="setMode(&#39;audio&#39;, this)" class="mode-btn px-gutter-12 py-1 rounded-sm text-outline hover:text-on-video font-label text-label-sm">Audio-Only</button>
+    </div>
+    <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-video">
+      <span class="material-symbols-outlined text-[16px] text-success">signal_cellular_alt</span>
+      Full-Duplex WebRTC Connected
+    </span>
+  </div>
+
+  <!-- Stage: Dual Video / Presentation / Audio-Only -->
+  <main id="stage-video" class="flex-1 grid grid-cols-1 md:grid-cols-2 gap-gutter-md min-h-[480px]">
+    <!-- Teacher Tile -->
+    <div class="relative bg-video-surface rounded-xl border border-on-surface-variant/30 overflow-hidden flex flex-col items-center justify-center p-gutter-lg">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCW0tW6FYw8mOVugy_dh-iEM_mtBRMdsJjqdw9wsqJ_bEEYfE5RbKZg1eIEjW5gnRQ_nvkF74zQcWxK17kdcTvCPP4nVQlKpioHTBmd6QO57IJa_jGF7N25FwfeghCeiCRB2D49zTk6NYSPv1U6lXcVQm521yIbuC-NSrcqHaUPJjhPEct_9jCypTuZX_C40TdUEgQY_shbtm3CNTXGZ8SHSgjUfLHVHlIET-RkdFs-3eDpLhQ" alt="Maya Chen (Teacher)" class="w-36 h-36 rounded-full object-cover border-4 border-primary shadow-lg">
+      <p class="font-headline text-headline-md text-on-video mt-gutter-md">Maya Chen</p>
+      <span class="px-gutter-12 py-0.5 rounded-full bg-primary/30 text-on-video font-label text-label-sm mt-gutter-xs">Teacher · Mic On · Cam On</span>
+    </div>
+
+    <!-- Learner Tile -->
+    <div class="relative bg-video-surface rounded-xl border border-on-surface-variant/30 overflow-hidden flex flex-col items-center justify-center p-gutter-lg">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHjbL_UPhjS9W_VWXFzqCaoH_luL_9L8HPmp5xWgLq64Uy-fs9YB8Az6Wt0aPv0EGpM0mCz08Nt0zibWZ_pNbzml3yFIu1EpCMWnX493x_5mfR6cj6Lterkm9iALhseWeb-3jFzDNi2F5Supa0-U6dVGSbwZlIgMQBbK6FuNQstWedG1s3eIQfGgXldzGr6YzCLD5MlJTQrHNhukW3s57sM2Lx2j91xkfIBL9x80ubD4fTi28" alt="Alex Rivera (Learner)" class="w-36 h-36 rounded-full object-cover border-4 border-secondary shadow-lg">
+      <p class="font-headline text-headline-md text-on-video mt-gutter-md">Alex Rivera (You)</p>
+      <span class="px-gutter-12 py-0.5 rounded-full bg-video-canvas text-on-video font-label text-label-sm mt-gutter-xs">Learner · Mic On · Cam On</span>
+    </div>
+  </main>
+
+  <!-- Presentation Stage (Hidden until Presentation Mode selected) -->
+  <main id="stage-presentation" class="hidden flex-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-md min-h-[480px]">
+    <div class="lg:col-span-9 bg-video-surface rounded-xl border border-primary/50 overflow-hidden flex flex-col items-center justify-center p-gutter-lg">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAj_8YYAgOlAbOEewf44y_8BAAI-ZASHTIGOSWlm2EiTHOvB1PAwVgA7oTbJemHDtdXHZolrwsCLWZMogfXLrpqL4W2xiI8AggguA65jhnhd5_GoyB8RdWGk5ZIxaa6jO7IK8nRIPYre8386wc7ltghG6fAg7853owzPJOlX9t_NFz9cRbcZc455SaexO_STMCg3aOtytnONRsWTUMLF6-kjp5Ilx0VqzYb0gv-JumCNIfEoZAbmioQTRAqMrJa" alt="Shared Screen: Figma Design System" class="max-h-[420px] w-full object-contain rounded">
+      <div class="mt-gutter-sm flex items-center gap-gutter-md">
+        <span class="font-label text-label-md text-on-video">Maya Chen is presenting her screen</span>
+        <button type="button" onclick="setMode(&#39;video&#39;, document.querySelector(&#39;.mode-btn&#39;))" class="h-8 px-gutter-12 rounded bg-error text-on-error font-label text-label-sm">Stop Presenting</button>
+      </div>
+    </div>
+    <div class="lg:col-span-3 flex flex-col gap-gutter-md">
+      <div class="flex-1 bg-video-surface rounded-xl border border-on-surface-variant/30 flex flex-col items-center justify-center p-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCW0tW6FYw8mOVugy_dh-iEM_mtBRMdsJjqdw9wsqJ_bEEYfE5RbKZg1eIEjW5gnRQ_nvkF74zQcWxK17kdcTvCPP4nVQlKpioHTBmd6QO57IJa_jGF7N25FwfeghCeiCRB2D49zTk6NYSPv1U6lXcVQm521yIbuC-NSrcqHaUPJjhPEct_9jCypTuZX_C40TdUEgQY_shbtm3CNTXGZ8SHSgjUfLHVHlIET-RkdFs-3eDpLhQ" alt="Maya Chen" class="w-20 h-20 rounded-full object-cover border-2 border-primary">
+        <p class="font-label text-label-md text-on-video mt-2">Maya Chen (Teacher)</p>
+      </div>
+      <div class="flex-1 bg-video-surface rounded-xl border border-on-surface-variant/30 flex flex-col items-center justify-center p-gutter-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHjbL_UPhjS9W_VWXFzqCaoH_luL_9L8HPmp5xWgLq64Uy-fs9YB8Az6Wt0aPv0EGpM0mCz08Nt0zibWZ_pNbzml3yFIu1EpCMWnX493x_5mfR6cj6Lterkm9iALhseWeb-3jFzDNi2F5Supa0-U6dVGSbwZlIgMQBbK6FuNQstWedG1s3eIQfGgXldzGr6YzCLD5MlJTQrHNhukW3s57sM2Lx2j91xkfIBL9x80ubD4fTi28" alt="Alex Rivera" class="w-20 h-20 rounded-full object-cover border-2 border-secondary">
+        <p class="font-label text-label-md text-on-video mt-2">Alex Rivera (Learner)</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Full-Duplex Controls -->
+  <footer class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-md">
+    <button type="button" aria-label="Mute or unmute microphone" class="w-12 h-12 rounded-full bg-video-surface text-on-video hover:bg-primary flex items-center justify-center transition-colors">
+      <span class="material-symbols-outlined text-[22px]">mic</span>
+    </button>
+    <button type="button" aria-label="Turn camera on or off" class="w-12 h-12 rounded-full bg-video-surface text-on-video hover:bg-primary flex items-center justify-center transition-colors">
+      <span class="material-symbols-outlined text-[22px]">videocam</span>
+    </button>
+    <button type="button" onclick="setMode(&#39;presentation&#39;, document.querySelectorAll(&#39;.mode-btn&#39;)[1])" aria-label="Share screen" class="h-12 px-gutter-md rounded-full bg-video-surface text-on-video hover:bg-primary inline-flex items-center gap-gutter-xs font-label text-label-md transition-colors">
+      <span class="material-symbols-outlined text-[20px]">present_to_all</span>
+      <span>Present Screen</span>
+    </button>
+    <button type="button" aria-label="Fullscreen" class="w-12 h-12 rounded-full bg-video-surface text-on-video hover:bg-primary flex items-center justify-center transition-colors">
+      <span class="material-symbols-outlined text-[22px]">fullscreen</span>
+    </button>
+    <a href="../session-feedback/SessionFeedback.html" aria-label="End Session" class="h-12 px-gutter-lg rounded-full bg-error text-on-error hover:opacity-90 font-label text-label-lg inline-flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-[20px]">call_end</span>
+      <span>End Session</span>
+    </a>
+  </footer>
+
+  <!-- Introductory Session Decision Modal -->
+  <div id="intro-decision-modal" class="hidden fixed inset-0 z-50 bg-on-surface/70 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-lg bg-surface text-on-surface border border-outline-variant rounded-xl p-gutter-xl shadow-2xl flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-12">
+        <span class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]">hourglass_bottom</span>
+        </span>
+        <div>
+          <span class="font-label text-label-sm text-primary">10-Minute Introductory Period Complete</span>
+          <h2 class="font-headline text-headline-md text-on-surface">Are you satisfied with the teacher&#39;s knowledge and proposed learning plan?</h2>
+        </div>
+      </div>
+      <p class="font-body text-body-md text-on-surface-variant">
+        The session is paused awaiting your decision. Continuing resumes the remaining 35 minutes with 8.00 Credits in escrow.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center gap-gutter-sm pt-gutter-sm">
+        <button type="button" onclick="document.getElementById(&#39;discontinue-confirm-modal&#39;).classList.remove(&#39;hidden&#39;); document.getElementById(&#39;intro-decision-modal&#39;).classList.add(&#39;hidden&#39;);" class="w-full sm:flex-1 h-11 rounded border border-outline-variant text-error hover:bg-error-container font-label text-label-lg">
+          Discontinue Session
+        </button>
+        <button type="button" onclick="document.getElementById(&#39;intro-decision-modal&#39;).classList.add(&#39;hidden&#39;)" class="w-full sm:flex-1 h-11 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">
+          Continue Learning
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Discontinue Settlement Confirmation Modal -->
+  <div id="discontinue-confirm-modal" class="hidden fixed inset-0 z-50 bg-on-surface/70 flex items-center justify-center p-gutter-md">
+    <div class="w-full max-w-lg bg-surface text-on-surface border border-outline-variant rounded-xl p-gutter-xl shadow-2xl flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md text-on-surface">Confirm Discontinue &amp; Partial Refund</h2>
+      <p class="font-body text-body-md text-on-surface-variant">
+        One-third of the total credits will compensate the teacher for the introductory session, and two-thirds will be refunded to your wallet.
+      </p>
+      <div class="bg-background border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs font-body text-body-md tabular-nums">
+        <div class="flex justify-between"><span class="text-on-surface-muted">Total Locked (45 min)</span><strong>8.00 Credits</strong></div>
+        <div class="flex justify-between"><span class="text-on-surface-muted">Teacher Compensation (1/3)</span><strong>2.67 Credits</strong></div>
+        <div class="flex justify-between"><span class="text-on-surface-muted">Your Refund (2/3)</span><strong class="text-on-success-container">5.33 Credits</strong></div>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button type="button" onclick="document.getElementById(&#39;discontinue-confirm-modal&#39;).classList.add(&#39;hidden&#39;); document.getElementById(&#39;intro-decision-modal&#39;).classList.remove(&#39;hidden&#39;);" class="h-10 px-gutter-md rounded border border-outline-variant font-label text-label-lg">Back</button>
+        <a href="../session-discontinued/SessionDiscontinued.html" class="h-10 px-gutter-lg rounded bg-error text-on-error font-label text-label-lg inline-flex items-center">Confirm Discontinue</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function setMode(mode, btn) {
+      document.querySelectorAll('.mode-btn').forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary');
+        b.classList.add('text-outline');
+      });
+      if (btn) {
+        btn.classList.add('bg-primary', 'text-on-primary');
+        btn.classList.remove('text-outline');
+      }
+      const vid = document.getElementById('stage-video');
+      const pres = document.getElementById('stage-presentation');
+      if (mode === 'presentation') {
+        vid.classList.add('hidden');
+        pres.classList.remove('hidden');
+      } else {
+        pres.classList.add('hidden');
+        vid.classList.remove('hidden');
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PeerLearn — Mobile Landing</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-pressed': '#3730A3',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'secondary': '#818CF8',
+        'surface-lavender': '#F5F3FF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-secondary': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'on-surface-muted': '#64748B',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'outline-hover': '#C7D2FE',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'info': '#2563EB',
+        'on-info': '#FFFFFF',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#1E40AF',
+        'video-canvas': '#0F172A',
+        'video-surface': '#1E293B',
+        'on-video': '#F8FAFC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-12': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'gutter-2xl': '40px',
+        'section': '48px',
+        'sidebar-width': '248px',
+        'header-height': '68px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-gutter-md h-16 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-gutter-sm">
+      <span class="w-8 h-8 rounded bg-primary flex items-center justify-center text-on-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="7" cy="7" r="3"></circle>
+          <circle cx="17" cy="17" r="3"></circle>
+          <path d="M10 7h4a3 3 0 0 1 3 3v4"></path>
+          <path d="M14 17h-4a3 3 0 0 1-3-3v-4"></path>
+        </svg>
+      </span>
+      <span class="font-headline text-title-md text-primary">PeerLearn</span>
+    </a>
+    <div class="flex items-center gap-gutter-sm">
+      <a href="../auth-login/Login.html" class="h-9 px-gutter-12 inline-flex items-center rounded border border-outline-variant text-on-surface font-label text-label-md">Login</a>
+      <a href="../auth-register/Register.html" class="h-9 px-gutter-12 inline-flex items-center rounded bg-primary text-on-primary font-label text-label-md">Start</a>
+    </div>
+  </header>
+
+  <main class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-xl">
+    <section class="bg-surface-lavender border border-outline-hover rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+      <span class="inline-flex items-center gap-gutter-xs self-start px-gutter-12 py-gutter-xs rounded-full bg-surface border border-outline-variant text-primary font-label text-label-sm">
+        Student Skill Exchange
+      </span>
+      <h1 class="font-display text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">
+        Knowledge grows when shared.
+      </h1>
+      <p class="font-body text-body-md text-on-surface-variant text-pretty">
+        Teach skills you know, learn skills you want, and earn peer skill credits—no money required.
+      </p>
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="../auth-register/Register.html" class="w-full h-11 rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm">
+          Find Your Learning Partner
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+        <a href="#how" class="w-full h-11 rounded bg-surface border border-outline-variant text-on-surface font-label text-label-lg inline-flex items-center justify-center">
+          Explore How It Works
+        </a>
+      </div>
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3jRLkHfnSJpj82Hr796tvCD8hZ7aX102izpbgZS6s0JHJnVX6J0FENA2rSSqyZJyGoY7B_eQ_MkL9ehHxytRgzZYberk1VHrAYDkELakYrmfK3YeLY1JN_nLAhNMr18BQZuDbqJlKvfVAfBoMjM7qkbJfopkT9hBSzslteQ7ygKvM1yiu0ClABFYPPPl35NkOkHQvBQqMyBeY5PjpYApCCGagIKT-PV5bbDA7l5jJNTqewS22SbYOggPb0A" alt="Students exchanging skills" class="w-full h-44 object-cover rounded-md border border-outline-variant">
+    </section>
+
+    <section id="how" class="flex flex-col gap-gutter-12">
+      <h2 class="font-headline text-headline-md text-on-surface">How it works</h2>
+      <div class="flex flex-col gap-gutter-12">
+        <div class="bg-surface border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-12">
+          <span class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">hub</span>
+          </span>
+          <div>
+            <h3 class="font-title text-title-md text-on-surface">Match by skills</h3>
+            <p class="font-body text-body-md text-on-surface-variant">See mutual and one-way learning matches across campuses.</p>
+          </div>
+        </div>
+        <div class="bg-surface border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-12">
+          <span class="w-9 h-9 rounded bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">toll</span>
+          </span>
+          <div>
+            <h3 class="font-title text-title-md text-on-surface">Exchange credits</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Earn credits when teaching and spend them when learning.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-outline-variant bg-surface px-gutter-md py-gutter-lg text-center">
+    <p class="font-label text-label-sm text-on-surface-muted">PeerLearn · Learn together. Grow together.</p>
+  </footer>
+
+
+</body></html>
