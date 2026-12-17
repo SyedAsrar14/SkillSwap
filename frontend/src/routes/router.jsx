@@ -7,6 +7,9 @@ import Placeholder from '../pages/Placeholder.jsx'
 import LandingPage from '../pages/LandingPage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
 import RegisterPage from '../pages/RegisterPage.jsx'
+import MyProfilePage from '../pages/MyProfilePage.jsx'
+import StudentProfilePage from '../pages/StudentProfilePage.jsx'
+import EditProfilePage from '../pages/EditProfilePage.jsx'
 import { pages } from './pages.js'
 
 const DesignPreview = import.meta.env.DEV && lazy(() => import('../pages/DesignPreview.jsx'))
@@ -48,10 +51,14 @@ export const router = createBrowserRouter([{
     {
       element: <AppLayout />,
       children: [
-        'dashboard', 'discover', 'student', 'profile', 'edit', 'connections',
+        'dashboard', 'discover', 'connections',
         'messages', 'thread', 'sessions', 'booking', 'session', 'feedback',
         'credits', 'notifications', 'settings',
-      ].map(placeholder),
+      ].map(placeholder).concat([
+        { id: 'profile', path: pages.profile.path, handle: pages.profile, element: <MyProfilePage /> },
+        { id: 'edit', path: pages.edit.path, handle: pages.edit, element: <EditProfilePage /> },
+        { id: 'student', path: pages.student.path, handle: pages.student, element: <StudentProfilePage /> },
+      ]),
     },
     { element: <ClassroomLayout />, children: [placeholder('room')] },
     ...(import.meta.env.DEV ? [{

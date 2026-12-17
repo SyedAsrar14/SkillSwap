@@ -16,18 +16,12 @@ export const pages = {
   },
   student: {
     path: '/students/:studentId', title: 'Student profile', parent: 'discover',
-    purpose: 'This page will show shared skills, learning interests and any teaching evidence the student makes available.',
-    links: ['discover', 'connections'],
   },
   profile: {
     path: '/me', title: 'My Profile',
-    purpose: 'Manage your learning interests and teaching skills. Each skill needs qualifying evidence before you can teach it.',
-    links: ['edit', 'settings'],
   },
   edit: {
     path: '/me/edit', title: 'Edit profile', parent: 'profile',
-    purpose: 'Add a certificate, GitHub repository or completed project for each skill you want to teach. A portfolio is optional. Learning requires no evidence or tests.',
-    links: ['profile', 'discover'],
   },
   connections: {
     path: '/connections', title: 'Connections',

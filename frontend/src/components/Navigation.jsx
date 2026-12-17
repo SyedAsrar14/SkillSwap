@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useMatches } from 'react-router'
 import { Avatar, Button, Icon } from './Foundation.jsx'
 import { navigation, pages } from '../routes/pages.js'
+import { useProfile } from '../context/ProfileContext.jsx'
 
 const symbols = {
   dashboard: 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
@@ -62,6 +63,7 @@ export function MobileNav() {
 }
 
 function AccountMenu() {
+  const { profile, photoUrl } = useProfile()
   const [open, setOpen] = useState(false)
   const menu = useRef(null)
   const trigger = useRef(null)
@@ -83,9 +85,10 @@ function AccountMenu() {
     }}>
     <Button variant="icon" ref={trigger} aria-expanded={open} aria-label="Account navigation"
       aria-controls="account-links" onClick={() => setOpen(!open)}>
-      <Avatar name="Student" /><NavIcon name="down" />
+      <Avatar name={profile.fullName} src={photoUrl} /><span className="account-name">{profile.fullName}</span><NavIcon name="down" />
     </Button>
     <nav id="account-links" aria-label="Account" hidden={!open}>
+      <strong className="d-block text-truncate px-2">{profile.fullName}</strong>
       <NavigationLinks items={['profile','settings']} onSelect={() => setOpen(false)} />
     </nav>
   </div>
