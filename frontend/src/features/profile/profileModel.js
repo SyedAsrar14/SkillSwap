@@ -7,21 +7,26 @@ export const evidenceTypes = {
 }
 export const completionFields = { fullName: 'Full name', bio: 'Biography', college: 'College', department: 'Department' }
 
-export function evidenceFor(skill, publicOnly) {
-  return skill.evidence.filter(item =>
-    Object.hasOwn(evidenceTypes, item.kind) && item.title?.trim() && (!publicOnly || item.audience === 'public'))
+export function skillKey(value) {
+  return value.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase()
 }
 
-// An item can be displayed without establishing qualification. A portfolio is supplementary.
-export function evidenceLabel(items) {
-  return items.some(item => item.kind !== 'portfolio') ? 'Evidence present' : 'Evidence required'
+export function evidenceFor(skill, publicOnly) {
+  if (!skill.id) return []
+  return skill.evidence.filter(item => {
+    if (!item.id || item.skillId !== skill.id || !Object.hasOwn(evidenceTypes, item.kind) || !item.title?.trim()) return false
+    if (!publicOnly) return true
+    // Public projections may omit the editor's name snapshot.
+    return item.audience === 'public' && (item.skillKey === undefined || item.skillKey === skillKey(skill.name))
+  })
 }
 
 export function safeLink(value, field) {
   if (!value || !/^https?:\/\//i.test(value) || /[\s\\]/.test(value)) return null
   try {
     const url = new URL(value)
-    if (url.username || url.password || !url.hostname.includes('.')) return null
+    if (url.username || url.password || value.split('/')[2].includes('@') ||
+        /[\p{Cc}]/u.test(value) || !url.hostname.includes('.') || url.hostname.split('.').some(label => !label)) return null
     const host = url.hostname.replace(/^www\./, '')
     if (field === 'github' && host !== 'github.com') return null
     if (field === 'linkedin' && host !== 'linkedin.com') return null
@@ -42,12 +47,15 @@ export function checkProfile(profile) {
         `Enter your ${label} profile URL, including the profile path on ${field}.com.`
     }
   }
+  const ids = new Set()
   for (const group of ['teaching', 'learning']) {
     const seen = new Set()
     for (const skill of profile[group]) {
-      const name = skill.name.trim().replace(/\s+/g, ' ').normalize('NFKC').toLowerCase()
+      const name = skillKey(skill.name)
       if (!name) errors[skill.id] = 'Name the skill or remove this entry.'
       else if (seen.has(name)) errors[skill.id] = 'This skill is already in this list.'
+      if (!skill.id || ids.has(skill.id)) errors[skill.id] = 'Skill identifier conflict. Reload the saved profile before editing.'
+      ids.add(skill.id)
       seen.add(name)
     }
   }

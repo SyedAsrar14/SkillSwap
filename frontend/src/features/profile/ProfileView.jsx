@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
-import { Avatar, Badge, Card, Chip, Icon, Progress } from '../../components/Foundation.jsx'
-import { academicFields, completionFields, evidenceFor, evidenceLabel, evidenceTypes, professionalLinks, safeLink } from './profileModel.js'
+import { Avatar, Card, Chip, Icon, Progress } from '../../components/Foundation.jsx'
+import { academicFields, completionFields, evidenceFor, professionalLinks, safeLink } from './profileModel.js'
+import { EvidenceDetails, SkillStatus } from './EvidenceDetails.jsx'
 
 function EditLink({ section, children }) {
   return <Link className="profile-link" to={'/me/edit#' + section}>{children}</Link>
@@ -23,43 +24,37 @@ function SkillList({ profile, own, teaching }) {
   const skills = teaching ? profile.teaching : profile.learning
   return <Card>
     <div className="ss-row">
-      <h2>{teaching ? (own ? 'Skills I can teach' : 'Teaching skills') : (own ? 'Skills I want to learn' : 'Learning interests')}</h2>
+      <h2>{teaching ? (own ? 'My teaching skills' : 'Teaching skills') : (own ? 'Skills I want to learn' : 'Learning interests')}</h2>
       {own && <EditLink section={teaching ? 'teaching' : 'learning'}>{teaching ? 'Manage teaching' : 'Edit interests'}</EditLink>}
     </div>
     {teaching && <p>Proficiency is self-reported. Evidence does not imply independent verification.</p>}
     {!skills.length && <p>{teaching ? 'No teaching skills listed.' : 'No learning interests listed.'}</p>}
     {skills.map(skill => {
-      const items = teaching ? evidenceFor(skill, !own) : []
       return <article key={skill.id} className="profile-entry">
         <h3>{skill.name}</h3>
         {teaching && <div className="actions">
           <Chip>{skill.proficiency || 'Proficiency not set'}</Chip>
-          <Badge tone={items.length ? 'info' : 'warning'}>{evidenceLabel(items)}</Badge>
-          {own && <Badge tone="warning">Draft · Not eligible to teach</Badge>}
+          {own && <SkillStatus skill={skill} />}
         </div>}
         {(skill.description || skill.goal) && <p>{skill.description || skill.goal}</p>}
-        {items.length > 0 && <small>Shared evidence · {items.map(item => item.title).join(', ')}</small>}
       </article>
     })}
   </Card>
 }
 
 function EvidenceSummary({ profile, own }) {
-  const entries = profile.teaching.flatMap(skill => evidenceFor(skill, !own).map(item => ({ ...item, skill: skill.name })))
+  const groups = profile.teaching.map(skill => ({ skill, items: evidenceFor(skill, !own) }))
   return <Card>
     <div className="ss-row">
       <h2>Achievements and evidence</h2>
-      {own && <EditLink section="evidence">Review requirements</EditLink>}
+      {own && <EditLink section="evidence">Manage evidence</EditLink>}
     </div>
-    {!entries.length && <p>{own ? 'No evidence submitted. Evidence management is coming in Phase 8.' : 'No evidence shared.'}</p>}
-    {Object.entries(evidenceTypes).map(([kind, label]) => {
-      const items = entries.filter(item => item.kind === kind)
-      if (!own && !items.length) return null
-      return <div key={kind}>
-        <strong>{label}</strong>
-        {items.length ? items.map(item => <p key={item.id}>{item.skill} · {item.title}</p>) : <p>None added</p>}
-      </div>
-    })}
+    {!groups.some(group => group.items.length) && <p>{own ? 'No evidence saved. Add certificates, repositories, projects or supplementary portfolios in Edit profile.' : 'No evidence shared.'}</p>}
+    {groups.map(({ skill, items }) => (own || items.length > 0) && <section className="profile-entry" key={skill.id}>
+      <h3>{skill.name}</h3>
+      {items.map(item => <EvidenceDetails key={item.id} skill={skill} item={item} own={own} />)}
+      {own && <EditLink section={'evidence-' + skill.id}>Manage evidence for {skill.name}</EditLink>}
+    </section>)}
   </Card>
 }
 
@@ -77,13 +72,12 @@ export default function ProfileView({ profile, own = false, photoUrl }) {
       : 'Fictional student · Sample public profile for development.'}</p>
     <Card className="profile-summary">
       <div className="profile-identity">
-        <Avatar name={profile.fullName} src={photoUrl} />
+        <Avatar name={profile.fullName || 'Student'} src={photoUrl} />
         <div>
-          <h2>{profile.fullName}</h2>
+          <h2>{profile.fullName || 'Student'}</h2>
           {profile.username && <p>@{profile.username}</p>}
           <p>{academic.map(([key]) => profile[key]).join(' · ') || 'Academic details not added'}</p>
           {profile.location && <p>{profile.location}</p>}
-          {profile.bio && <p className="bio-summary">{profile.bio}</p>}
         </div>
       </div>
       {own && <Completion profile={profile} />}

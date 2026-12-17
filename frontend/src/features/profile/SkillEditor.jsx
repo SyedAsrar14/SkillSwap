@@ -1,8 +1,10 @@
-import { useEffect, useRef } from 'react'
-import { Badge, Button, Card, Input } from '../../components/Foundation.jsx'
-import { evidenceFor, evidenceLabel, evidenceTypes } from './profileModel.js'
+import { useEffect, useRef, useState } from 'react'
+import { Button, Card, Input, Modal } from '../../components/Foundation.jsx'
+import { SkillStatus } from './EvidenceDetails.jsx'
 
 export function SkillEditor({ teaching = false, skills, onChange, errors }) {
+  const [removing, setRemoving] = useState(null)
+  const confirmed = useRef(null)
   const focusNext = useRef(null)
   const group = teaching ? 'teaching' : 'learning'
   const label = teaching ? 'teaching skill' : 'learning skill'
@@ -49,30 +51,29 @@ export function SkillEditor({ teaching = false, skills, onChange, errors }) {
           value={teaching ? skill.description : skill.goal}
           onChange={event => update(skill.id, teaching ? 'description' : 'goal', event.target.value)} />
       </div>
-      {teaching && <div className="actions">
-        <Badge tone="warning">{evidenceLabel(evidenceFor(skill, false))} · Not eligible</Badge>
-        <a href={'#evidence-' + skill.id}>Evidence requirements</a>
-      </div>}
-      <Button variant="ghost" aria-label={'Remove ' + label + ' ' + (index + 1)} onClick={() => remove(index)}>Remove skill</Button>
+      {teaching && <>
+        <SkillStatus skill={skill} />
+        <a href={'#evidence-' + skill.id}>Manage evidence</a>
+      </>}
+      <Button variant="ghost" aria-label={'Remove ' + label + ' ' + (index + 1)} onClick={() => skill.evidence?.length ? setRemoving(skill) : remove(index)}>Remove skill</Button>
     </fieldset>)}
     <Button className="align-self-start" name={'add-' + group} variant="outline" onClick={add}>Add {label}</Button>
-  </Card>
-}
-
-export function EvidenceGuide({ skills }) {
-  return <Card>
-    <h2 id="evidence" tabIndex={-1}>Teaching evidence</h2>
-    <p>Each skill needs a qualifying certificate, GitHub repository or completed project. A portfolio is optional and cannot qualify a skill on its own.</p>
-    <p>Evidence submission is planned for Phase 8. No file is uploaded or independently verified here.</p>
-    {!skills.length && <a href="#teaching">Add a teaching skill first</a>}
-    {skills.map((skill, index) => {
-      const items = evidenceFor(skill, false)
-      return <section key={skill.id} className="profile-entry">
-        <h3 tabIndex={-1} id={'evidence-' + skill.id}>{skill.name.trim() || 'Teaching skill ' + (index + 1)}</h3>
-        <p>{evidenceLabel(items)} · Teaching unavailable</p>
-        {Object.entries(evidenceTypes).map(([kind, label]) =>
-          <small key={kind}>{label} · {items.filter(item => item.kind === kind).map(item => item.title).join(', ') || 'None added'}</small>)}
-      </section>
-    })}
+    <Modal title="Remove teaching skill?" open={!!removing} onClose={() => setRemoving(null)} onDismissed={() => {
+      if (confirmed.current) {
+        remove(skills.findIndex(skill => skill.id === confirmed.current))
+        confirmed.current = null
+      }
+    }}>
+      {removing && <>
+        <p>Removing {removing.name} will also remove all {removing.evidence.length} associated evidence items from this draft. Cancel the profile edit to keep the saved version.</p>
+        <div className="actions">
+          <Button variant="secondary" onClick={() => setRemoving(null)}>Keep skill</Button>
+          <Button onClick={() => {
+            confirmed.current = removing.id
+            setRemoving(null)
+          }}>Remove skill and evidence</Button>
+        </div>
+      </>}
+    </Modal>
   </Card>
 }

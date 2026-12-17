@@ -85,10 +85,10 @@ function AccountMenu() {
     }}>
     <Button variant="icon" ref={trigger} aria-expanded={open} aria-label="Account navigation"
       aria-controls="account-links" onClick={() => setOpen(!open)}>
-      <Avatar name={profile.fullName} src={photoUrl} /><span className="account-name">{profile.fullName}</span><NavIcon name="down" />
+      <Avatar name={profile.fullName || 'Student'} src={photoUrl} /><span className="account-name">{profile.fullName || 'Student'}</span><NavIcon name="down" />
     </Button>
     <nav id="account-links" aria-label="Account" hidden={!open}>
-      <strong className="d-block text-truncate px-2">{profile.fullName}</strong>
+      <strong className="d-block text-truncate px-2">{profile.fullName || 'Student'}</strong>
       <NavigationLinks items={['profile','settings']} onSelect={() => setOpen(false)} />
     </nav>
   </div>

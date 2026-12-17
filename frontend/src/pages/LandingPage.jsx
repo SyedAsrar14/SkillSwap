@@ -26,7 +26,7 @@ export default function LandingPage() {
       <div>
         <span className="eyebrow"><Icon name="layers" size={16} />Student skill exchange</span>
         <h1><span className="visually-hidden">SkillSwap </span>Learn. Teach.<br/><span>Connect. Grow.</span></h1>
-        <p>Learn a new skill from another student and share one of your own. SkillSwap uses skill credits, so no money changes hands.</p>
+        <p>Learn a new skill from another student and share one of your own. SkillSwap is a preview of a student network where you exchange skills using credits instead of money.</p>
         <div className="actions">
           <Link className="btn ss-btn btn-primary" to="/register">Get started <Icon name="arrow" size={18} /></Link>
           <Link className="btn ss-btn btn-secondary" to="#how-it-works">How it works</Link>

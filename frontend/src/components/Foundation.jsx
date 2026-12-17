@@ -145,7 +145,7 @@ export function Toast({ message, onClose }) {
   </div>}</div>
 }
 
-export function Modal({ title, open, onClose, children }) {
+export function Modal({ title, open, onClose, onDismissed, children }) {
   const id = useId()
   const ref = useRef(null)
   useEffect(() => {
@@ -158,7 +158,7 @@ export function Modal({ title, open, onClose, children }) {
     const timer = setTimeout(() => el.close(), parseFloat(getComputedStyle(el).animationDuration) * 1000)
     return () => clearTimeout(timer)
   }, [open])
-  return <dialog ref={ref} className={open ? 'ss-dialog' : 'ss-dialog leaving'} aria-labelledby={id} onCancel={event => { event.preventDefault(); onClose() }}>
+  return <dialog ref={ref} className={open ? 'ss-dialog' : 'ss-dialog leaving'} aria-labelledby={id} onClose={onDismissed} onCancel={event => { event.preventDefault(); onClose() }}>
     <div className="ss-row"><h2 id={id}>{title}</h2><Button variant="icon" aria-label="Close dialog" onClick={onClose}><Icon name="close" /></Button></div>
     {children}
   </dialog>

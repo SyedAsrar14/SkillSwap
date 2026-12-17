@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Avatar, Button } from '../../components/Foundation.jsx'
 import { usePhotoUrl } from '../../context/ProfileContext.jsx'
+import { checkImage } from './evidenceModel.js'
 
 const allowedTypes = ['image/jpeg', 'image/png', 'image/webp']
 const provisionalMiB = 5
@@ -21,9 +22,9 @@ export default function PhotoPicker({ name, file, onChange, validation, setValid
     }
     setValidation({ pending: true })
     try {
-      const bitmap = await createImageBitmap(image)
-      bitmap.close()
+      const error = await checkImage(image)
       if (current !== request.current) return
+      if (error) return setValidation({ error })
       onChange(image)
       setValidation({})
     } catch {

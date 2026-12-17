@@ -1,12 +1,11 @@
 // Fictional, in-memory examples. These records are independent of registration.
-export const sampleAccount = { id: 'account-demo', email: 'learner@example.org' }
+export const sampleAccount = import.meta.env.DEV ? { id: 'account-demo', email: 'learner@example.org' } : { email: '' }
 
-export const initialProfile = {
-  id: 'profile-demo',
-  fullName: 'Avery Reed',
-  username: 'avery',
+const emptyProfile = {
+  fullName: '',
+  username: '',
   photo: null,
-  bio: 'I’m learning how to turn sketches into accessible web interfaces.',
+  bio: '',
   location: '',
   timeZone: '',
   college: '',
@@ -16,19 +15,29 @@ export const initialProfile = {
   github: '',
   linkedin: '',
   portfolio: '',
+  teaching: [],
+  learning: [],
+  learningAvailability: '',
+  teachingAvailability: '',
+  visibility: 'Not selected',
+}
+
+export const initialProfile = import.meta.env.DEV ? {
+  ...emptyProfile,
+  id: 'profile-demo',
+  fullName: 'Avery Reed',
+  username: 'avery',
+  bio: 'I’m learning how to turn sketches into accessible web interfaces.',
   teaching: [
     { id: 'teach-demo', name: 'Illustration', proficiency: 'Intermediate', description: 'Drawing with ink and watercolour.', evidence: [] },
   ],
   learning: [
     { id: 'learn-demo', name: 'Web design', goal: 'Build a responsive portfolio.' },
   ],
-  learningAvailability: '',
-  teachingAvailability: '',
-  visibility: 'Not selected',
-}
+} : emptyProfile
 
 // Only public presentation fields belong here. Never spread the editable profile into this list.
-export const publicStudents = [
+export const publicStudents = import.meta.env.DEV ? [
   {
     id: 'sample-student', fullName: 'Mira Ellis', username: 'mira',
     college: 'Northbridge College', department: 'Design', degree: 'Visual Communication', year: 'Year 2',
@@ -37,7 +46,12 @@ export const publicStudents = [
     teaching: [{
       id: 'design-1', name: 'Visual design', proficiency: 'Intermediate',
       description: 'Layout, colour and visual hierarchy for maps.',
-      evidence: [{ id: 'map-project', kind: 'project', title: 'Campus wayfinding map', audience: 'public' }],
+      evidence: [
+        { id: 'map-project', skillId: 'design-1', kind: 'project', title: 'Campus wayfinding map', audience: 'public',
+          description: 'Sample navigation design for new students.', technologies: 'SVG', url: 'https://example.org/#map' },
+        { id: 'map-gallery', skillId: 'design-1', kind: 'portfolio', title: 'Map sketches', audience: 'public',
+          description: 'Fictional portfolio example.', url: 'https://example.org/#gallery' },
+      ],
     }],
     learning: [{ id: 'learn-1', name: 'Spanish', goal: 'Practice everyday conversation.' }],
   },
@@ -47,8 +61,13 @@ export const publicStudents = [
     bio: 'I like building small tools to make studying easier.',
     teaching: [{
       id: 'python-1', name: 'Python', proficiency: 'Intermediate', description: 'Working with CSV files.',
-      evidence: [{ id: 'python-cert', kind: 'certificate', title: 'Python fundamentals', audience: 'public' }],
+      evidence: [
+        { id: 'python-cert', skillId: 'python-1', kind: 'certificate', title: 'Python fundamentals', audience: 'public',
+          issuer: 'Sample Learning Lab', description: 'Incomplete sample without a certificate attachment.' },
+        { id: 'python-repo', skillId: 'python-1', kind: 'repository', title: 'Repository link example', audience: 'public',
+          url: 'https://github.com/octocat/Hello-World', description: 'Example link only. The fictional student does not claim authorship.' },
+      ],
     }],
     learning: [{ id: 'learn-2', name: 'Drawing', goal: '' }],
   },
-]
+] : []

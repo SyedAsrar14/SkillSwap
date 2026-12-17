@@ -3,17 +3,20 @@ import { useBlocker, useNavigate } from 'react-router'
 import { Button, Card, Input, Modal } from '../components/Foundation.jsx'
 import { useProfile } from '../context/ProfileContext.jsx'
 import PhotoPicker from '../features/profile/PhotoPicker.jsx'
-import { EvidenceGuide, SkillEditor } from '../features/profile/SkillEditor.jsx'
+import { SkillEditor } from '../features/profile/SkillEditor.jsx'
+import { EvidenceGuide, EvidenceDialog } from '../features/profile/EvidenceGuide.jsx'
+import '../styles/evidence.css'
 import { academicFields, checkProfile, cleanProfile, professionalLinks } from '../features/profile/profileModel.js'
 
 export default function EditProfilePage() {
   const { profile, saveProfile, account } = useProfile()
   const [draft, setDraft] = useState(profile)
+  const [selection, setSelection] = useState(null)
   const [attempted, setAttempted] = useState(false)
   const [photoCheck, setPhotoCheck] = useState({})
   const leaving = useRef(false)
   const navigate = useNavigate()
-  const dirty = draft.photo !== profile.photo || JSON.stringify(draft) !== JSON.stringify(profile)
+  const dirty = selection?.dirty || draft.photo !== profile.photo || JSON.stringify(draft) !== JSON.stringify(profile)
   const blocker = useBlocker(({ currentLocation, nextLocation }) =>
     dirty && !leaving.current && currentLocation.pathname !== nextLocation.pathname)
 
@@ -45,7 +48,7 @@ export default function EditProfilePage() {
 
   function finish(save) {
     if (leaving.current) return
-    leaving.current = true
+    leaving.current = save || !dirty
     if (save) saveProfile(cleanProfile(draft))
     navigate('/me', { replace: true })
   }
@@ -62,7 +65,8 @@ export default function EditProfilePage() {
     finish(true)
   }
 
-  return <form className="profile-page" noValidate onSubmit={submit}>
+  return <>
+  <form className="profile-page" noValidate onSubmit={submit}>
     <div className="ss-row">
       <h1>Edit profile</h1>
       <div className="actions">
@@ -106,7 +110,7 @@ export default function EditProfilePage() {
     </Card>
     <SkillEditor teaching skills={draft.teaching} errors={visibleErrors} onChange={value => change('teaching', value)} />
     <SkillEditor skills={draft.learning} errors={visibleErrors} onChange={value => change('learning', value)} />
-    <EvidenceGuide skills={draft.teaching} />
+    <EvidenceGuide skills={draft.teaching} manage={setSelection} />
     <Card>
       <h2 id="preferences" tabIndex={-1}>Availability and visibility</h2>
       <p>Describe your preferred times. This does not book any sessions.</p>
@@ -136,4 +140,9 @@ export default function EditProfilePage() {
       </div>
     </Modal>
   </form>
+  {selection && <EvidenceDialog selection={selection} close={() => setSelection(null)}
+    onDirty={() => { if (!selection.dirty) setSelection({ ...selection, dirty: true }) }}
+    apply={(id, evidence) => change('teaching', draft.teaching.map(skill =>
+      skill.id === id ? { ...skill, evidence } : skill))} />}
+  </>
 }

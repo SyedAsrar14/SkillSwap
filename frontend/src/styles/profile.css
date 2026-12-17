@@ -23,7 +23,6 @@ form.profile-page { max-width: 900px; }
   align-items: start;
 }
 .profile-identity > div { display: grid; gap: var(--ss-xs); }
-.bio-summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .profile-bio { white-space: pre-line; }
 .completion { gap: var(--ss-sm); }
 .profile-page dl { margin: 0; }
