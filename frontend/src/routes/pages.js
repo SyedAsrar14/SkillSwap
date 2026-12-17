@@ -1,21 +1,9 @@
 // Route metadata drives navigation, page titles and the temporary page content.
 // Dynamic links use sample identifiers unless the current route already supplies one.
 export const pages = {
-  home: {
-    path: '/', title: 'SkillSwap',
-    purpose: 'Find students who teach what you want to learn and share your own skills in return.',
-    links: ['discover', 'dashboard'],
-  },
-  login: {
-    path: '/login', title: 'Log in',
-    purpose: 'Sign-in is not connected yet. Explore the workspace without an account or teaching evidence.',
-    links: ['dashboard', 'register'],
-  },
-  register: {
-    path: '/register', title: 'Create an account',
-    purpose: 'Registration is in development. You can explore and learn without adding teaching skills or evidence.',
-    links: ['discover', 'login'],
-  },
+  home: { path: '/', title: 'SkillSwap' },
+  login: { path: '/login', title: 'Log in' },
+  register: { path: '/register', title: 'Create an account' },
   dashboard: {
     path: '/dashboard', title: 'Dashboard',
     purpose: 'This will bring together learning partners, upcoming sessions and your skill credit balance.',

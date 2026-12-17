@@ -4,18 +4,27 @@ import PublicLayout from '../layouts/PublicLayout.jsx'
 import AppLayout from '../layouts/AppLayout.jsx'
 import ClassroomLayout from '../layouts/ClassroomLayout.jsx'
 import Placeholder from '../pages/Placeholder.jsx'
+import LandingPage from '../pages/LandingPage.jsx'
+import LoginPage from '../pages/LoginPage.jsx'
+import RegisterPage from '../pages/RegisterPage.jsx'
 import { pages } from './pages.js'
 
 const DesignPreview = import.meta.env.DEV && lazy(() => import('../pages/DesignPreview.jsx'))
 
 function RouteFrame() {
-  const { pathname } = useLocation()
+  const { pathname, hash, key } = useLocation()
   const { handle } = useMatches().at(-1)
   useEffect(() => {
     document.title = handle.title === 'SkillSwap' ? handle.title : handle.title + ' · SkillSwap'
-    window.scrollTo(0, 0)
+    const target = hash && document.getElementById(hash.slice(1))
+    if (target) {
+      target.focus({ preventScroll: true })
+      target.scrollIntoView()
+      return
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' })
     document.getElementById('main-content')?.focus({ preventScroll: true })
-  }, [pathname, handle])
+  }, [pathname, hash, key, handle])
   return <Outlet />
 }
 
@@ -28,8 +37,14 @@ function placeholder(id) {
 export const router = createBrowserRouter([{
   element: <RouteFrame />,
   children: [
-    { element: <PublicLayout footer />, children: [placeholder('home'), placeholder('missing')] },
-    { element: <PublicLayout minimal />, children: ['login', 'register'].map(placeholder) },
+    { element: <PublicLayout footer />, children: [
+      { path: pages.home.path, handle: pages.home, element: <LandingPage /> },
+      placeholder('missing'),
+    ] },
+    { element: <PublicLayout minimal />, children: [
+      { path: pages.login.path, handle: pages.login, element: <LoginPage /> },
+      { path: pages.register.path, handle: pages.register, element: <RegisterPage /> },
+    ] },
     {
       element: <AppLayout />,
       children: [

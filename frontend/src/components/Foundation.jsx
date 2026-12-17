@@ -76,17 +76,21 @@ export function Avatar({ name, src }) {
     : name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase()}</span>
 }
 
-export function Input({ label, type = 'text', error, success, ...props }) {
+export function Input({ label, type = 'text', error, success, hint, ...props }) {
   const id = useId()
   const [show, setShow] = useState(false)
   return <div className="ss-field">
     <label htmlFor={id}>{label}</label>
     <div className="ss-control">
       {type === 'search' && <Icon name="search" />}
-      <input {...props} className="form-control" id={id} type={show ? 'text' : type} aria-invalid={!!error} aria-describedby={error || success ? id + '-hint' : undefined} />
-      {type === 'password' && <Button variant="icon" aria-label={show ? 'Hide password' : 'Show password'} onClick={() => setShow(!show)}><Icon name={show ? 'hide' : 'eye'} /></Button>}
+      <input {...props} className="form-control" id={id} type={show ? 'text' : type} aria-invalid={!!error}
+        aria-describedby={hint || error || success ? id + '-hint' : undefined} />
+      {type === 'password' && <Button variant="icon" aria-controls={id} aria-label={(show ? 'Hide ' : 'Show ') + label.toLowerCase()} onClick={() => setShow(!show)}><Icon name={show ? 'hide' : 'eye'} /></Button>}
     </div>
-    {(error || success) && <small id={id + '-hint'} className={error ? 'ss-error' : 'ss-success'}>{error || success}</small>}
+    {(hint || error || success) && <div id={id + '-hint'}>
+      {hint && !error && <small className="d-block">{hint}</small>}
+      {(error || success) && <small className={error ? 'ss-error' : 'ss-success'}>{error || success}</small>}
+    </div>}
   </div>
 }
 
