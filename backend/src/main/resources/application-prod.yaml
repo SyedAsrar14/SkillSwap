@@ -1,0 +1,17 @@
+spring:
+  config:
+    activate:
+      on-profile: "prod & !dev & !test"
+  datasource:
+    url: ${SKILLSWAP_PROD_DB_URL}
+    username: ${SKILLSWAP_PROD_DB_USERNAME}
+    password: ${SKILLSWAP_PROD_DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true

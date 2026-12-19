@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: skillswap
+  flyway:
+    enabled: false
+    clean-disabled: true
+  sql:
+    init:
+      mode: never
+  jpa:
+    open-in-view: false
+    show-sql: false
+    hibernate:
+      ddl-auto: none
+  mvc:
+    log-request-details: false
+  web:
+    error:
+      include-exception: false
+      include-message: never
+      include-binding-errors: never
+      include-stacktrace: never
+      include-path: never
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: "OFF"
+    org.hibernate.orm.jdbc.bind: "OFF"
+    org.hibernate.orm.jdbc.extract: "OFF"

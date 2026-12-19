@@ -1,0 +1,8 @@
+spring:
+  config:
+    activate:
+      on-profile: "test & !dev & !prod"
+  datasource:
+    url: ${SKILLSWAP_TEST_DB_URL}
+    username: ${SKILLSWAP_TEST_DB_USERNAME}
+    password: ${SKILLSWAP_TEST_DB_PASSWORD}
