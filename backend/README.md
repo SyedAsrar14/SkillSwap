@@ -35,6 +35,18 @@ Boot 4.2.0 managed Tomcat 11.0.27. The [4.2.1 BOM](https://repo.maven.apache.org
 
 Maven validation, clean compilation and test compilation passed. Two repositories declared by the Flyway parent returned HTTP 401 for metadata during online resolution. The build succeeded and offline test compilation also passed. OSV returned no matches for the 136 resolved Maven entries. This lookup excludes build plugins and cannot establish runtime security or cover every advisory. Application startup and the database-dependent context test remain pending.
 
+## Database-independent configuration checks
+
+From `backend/` in PowerShell, select exactly these three classes. The existing `SkillswapApplicationTests` starts a full context and is outside this check.
+
+```powershell
+.\mvnw.cmd -B -ntp "-Dtest=com.skillswap.config.EnvironmentProfileTest,com.skillswap.config.DatabaseSafetyConfigurationTest,com.skillswap.config.ErrorConfigurationTest" test
+```
+
+The tests load classpath YAML into a fresh Spring `MockEnvironment` with synthetic inputs. They check profile conflicts, missing variables, credential namespaces, schema defaults, test resource placement, error and logging settings, and the production secure-cookie flag. No database credentials are needed.
+
+These assertions check configuration values and Maven resource placement. They do not exercise a servlet container, enforce database isolation, test external overrides, or verify the packaged JAR. Keep full-context testing pending until the database safeguards below are approved.
+
 ## Environment profiles
 
 No SkillSwap database or migration process is approved yet. Use the build commands above for now. They compile the context test without running it. Both application startup and the full-context test can open database connections.
