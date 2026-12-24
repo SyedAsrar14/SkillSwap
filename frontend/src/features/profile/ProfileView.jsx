@@ -7,7 +7,7 @@ function EditLink({ section, children }) {
   return <Link className="profile-link" to={'/me/edit#' + section}>{children}</Link>
 }
 
-function Completion({ profile }) {
+export function Completion({ profile }) {
   const fields = Object.entries(completionFields)
   const missing = fields.filter(([key]) => !profile[key])
   const done = fields.length - missing.length
@@ -24,10 +24,10 @@ function SkillList({ profile, own, teaching }) {
   const skills = teaching ? profile.teaching : profile.learning
   return <Card>
     <div className="ss-row">
-      <h2>{teaching ? (own ? 'My teaching skills' : 'Teaching skills') : (own ? 'Skills I want to learn' : 'Learning interests')}</h2>
+      <h2>{teaching ? (own ? 'My teaching skills' : 'Potential teaching offers') : (own ? 'Skills I want to learn' : 'Learning interests')}</h2>
       {own && <EditLink section={teaching ? 'teaching' : 'learning'}>{teaching ? 'Manage teaching' : 'Edit interests'}</EditLink>}
     </div>
-    {teaching && <p>Proficiency is self-reported. Evidence does not imply independent verification.</p>}
+    {teaching && <p>Proficiency is self-reported. Evidence is not independently verified. Teaching requires backend authorization.</p>}
     {!skills.length && <p>{teaching ? 'No teaching skills listed.' : 'No learning interests listed.'}</p>}
     {skills.map(skill => {
       return <article key={skill.id} className="profile-entry">

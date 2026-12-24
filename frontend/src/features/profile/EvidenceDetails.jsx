@@ -1,15 +1,15 @@
 import { Badge } from '../../components/Foundation.jsx'
 import { usePhotoUrl } from '../../context/ProfileContext.jsx'
 import { evidenceTypes } from './profileModel.js'
-import { complete, evidenceStatus, needsReview, resourceLink, validAttachment } from './evidenceModel.js'
+import { complete, meetsRequirements, teachingLabel, needsReview, resourceLink, validAttachment } from './evidenceModel.js'
 
 export function SkillStatus({ skill }) {
-  const status = evidenceStatus(skill)
+  const status = teachingLabel(skill)
   const review = skill.evidence.some(item => needsReview(item, skill))
   return <>
     <div className="actions">
       <Badge>{skill.evidence.length} evidence {skill.evidence.length === 1 ? 'item' : 'items'}</Badge>
-      <Badge tone={status === 'Frontend evidence requirements met' ? 'info' : 'warning'}>{status}</Badge>
+      <Badge tone={meetsRequirements(skill) ? 'info' : 'warning'}>{status}</Badge>
     </div>
     {review && <p className="evidence-warning" role="status">The skill name changed. Earlier evidence may no longer apply. Edit each affected item to reassess its relevance or replace it.</p>}
     <small>Teaching unavailable. Profile requirements and backend authorization are still pending. Local checks do not verify evidence.</small>

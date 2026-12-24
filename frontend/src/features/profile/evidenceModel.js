@@ -1,4 +1,4 @@
-import { evidenceTypes, skillKey } from './profileModel.js'
+import { evidenceFor, evidenceTypes, skillKey } from './profileModel.js'
 
 export const maxAttachmentMiB = 10
 const maxBytes = maxAttachmentMiB * 1024 * 1024
@@ -104,12 +104,36 @@ export function complete(item, skill) {
   return Boolean(item.id && skill.name.trim()) && !needsReview(item, skill) && !Object.keys(evidenceErrors(item)).length
 }
 
+export function meetsRequirements(skill, publicOnly = false) {
+  if (!skill.id || !skill.name?.trim() || !skill.evidence?.length) return false
+  if (new Set(skill.evidence.map(item => item.id)).size !== skill.evidence.length) return false
+  const items = publicOnly ? evidenceFor(skill, true) : skill.evidence
+  return items.some(item => item.kind !== 'portfolio' && complete(item, skill))
+}
+
 export function evidenceStatus(skill) {
-  if (!skill.evidence.length) return 'Evidence required'
-  const ids = new Set(skill.evidence.map(item => item.id))
-  if (ids.size !== skill.evidence.length || !skill.id) return 'Evidence incomplete'
-  const qualifies = skill.evidence.some(item => item.kind !== 'portfolio' && complete(item, skill))
-  return qualifies ? 'Frontend evidence requirements met' : 'Evidence incomplete'
+  if (!skill.evidence?.length) return 'Evidence required'
+  return meetsRequirements(skill) ? 'Frontend evidence requirements met' : 'Evidence incomplete'
+}
+
+export function teachingLabel(skill) {
+  if (!meetsRequirements(skill)) return 'Private draft · ' + evidenceStatus(skill)
+  return meetsRequirements(skill, true) ? 'Evidence requirements met' : 'Evidence requirements met · Private only'
+}
+
+// Conservative preview for public sample profiles. Never publish an editable profile.
+export function publicTeaching(profile) {
+  const teaching = profile.teaching ?? []
+  const ids = [...teaching, ...(profile.learning ?? [])].map(skill => skill.id)
+  return teaching.filter(skill => ids.indexOf(skill.id) === ids.lastIndexOf(skill.id) &&
+    meetsRequirements(skill, true)).map(({ id, name, description, proficiency, evidence }) => ({
+    id, name, description, proficiency,
+    evidence: evidenceFor({ id, name, evidence }, true)
+      .filter(item => complete(item, { id, name }))
+      .map(({ id, skillId, skillKey, kind, title, description, technologies, contribution, issuer, issueDate, url, audience }) =>
+        ({ id, skillId, skillKey, kind, title, description, technologies, contribution, issuer, issueDate, audience,
+          url: kind === 'certificate' ? undefined : url })),
+  }))
 }
 
 // The local File is held only in memory. Preview URLs never enter the record.

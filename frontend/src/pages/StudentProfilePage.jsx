@@ -1,3 +1,4 @@
+import { publicTeaching } from '../features/profile/evidenceModel.js'
 import { Link, useParams } from 'react-router'
 import { Card } from '../components/Foundation.jsx'
 import { publicStudents } from '../mocks/profiles.js'
@@ -12,5 +13,5 @@ export default function StudentProfilePage() {
     <Link to="/discover">Back to Discover</Link>
   </Card>
   // Connection, messaging and booking actions belong here once their permissions are agreed.
-  return <ProfileView profile={student} />
+  return <ProfileView profile={{ ...student, teaching: publicTeaching(student) }} />
 }

@@ -1,0 +1,22 @@
+.students { overflow-wrap: anywhere; }
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+  gap: var(--ss-md);
+}
+.student-grid.filters { grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr)); }
+.students .student-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--ss-md);
+}
+.student-card h3 { font-size: var(--ss-section); margin: 0; }
+.students .student-card .ss-avatar { width: 52px; height: 52px; font-size: 1rem; }
+.student-card a { align-self: start; }
+.match-note {
+  margin-top: auto;
+  padding-inline-start: var(--ss-md);
+  border-inline-start: 3px solid var(--ss-primary);
+}
+.students .ss-btn { justify-self: start; min-height: 44px; }
